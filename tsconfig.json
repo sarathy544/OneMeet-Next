@@ -13,13 +13,17 @@
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "lib": ["ES2022", "DOM"],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
     "types": []
   },
   "include": [
     "packages/domain/src/**/*.mjs",
     "packages/application/src/**/*.mjs",
     "apps/desktop/src/renderer/**/*.mjs",
-    "apps/desktop/src/renderer/**/*.d.ts"
+    "apps/desktop/src/renderer/**/*.d.ts",
+    "adapters/persistence/indexeddb/**/*.mjs"
   ]
 }
