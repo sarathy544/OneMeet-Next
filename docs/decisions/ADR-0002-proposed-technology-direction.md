@@ -1,6 +1,6 @@
 # ADR-0002: Proposed Technology Direction
 
-- **Status:** Proposed — owner approval and validation spikes required
+- **Status:** Superseded by ADR-0005
 - **Date:** 2026-12-25
 
 ## Context
