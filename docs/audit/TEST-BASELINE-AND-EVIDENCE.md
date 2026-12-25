@@ -27,7 +27,7 @@ The key is intentionally not stored in the repository. Without it, these tests a
 
 ## 3. OneMeet Next foundation CI evidence
 
-GitHub Actions run `51768449905` on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f` completed successfully:
+GitHub Actions run `51769579199` on commit `8d537428b6c4a1eb52fa87fb3556c7648f51fc75` completed successfully:
 - Linux: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`;
 - Windows: `npm ci` with Electron runtime, then Electron renderer/preload/IPC and IndexedDB persistence smoke;
 - `npm audit --audit-level=high` reported 0 vulnerabilities;
