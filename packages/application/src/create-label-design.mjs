@@ -2,6 +2,8 @@
 
 import { createLabelDesign } from '../../domain/src/label-design.mjs';
 
+/** @typedef {import('./ports/design-repository.mjs').DesignRepository} DesignRepository */
+
 /**
  * Application use case. Persistence is supplied through a repository port.
  *
