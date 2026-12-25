@@ -24,6 +24,7 @@ test('renderer is isolated from Node and unrestricted Electron APIs', () => {
   assert.match(main, /sandbox:\s*true/);
   assert.match(main, /webSecurity:\s*true/);
   assert.match(main, /webviewTag:\s*false/);
+  assert.match(main, /will-redirect/);
   assert.match(main, /setWindowOpenHandler\(\(\) => \(\{ action: 'deny' \}\)\)/);
   assert.match(main, /setPermissionRequestHandler[\s\S]*callback\(false\)/);
   assert.match(main, /setPermissionCheckHandler\(\(\) => false\)/);
