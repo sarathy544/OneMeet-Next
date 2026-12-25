@@ -51,7 +51,7 @@ Electron is the desktop runtime. The target renderer strategy is browser-native 
 2. Run `npm ci`.
 3. Run `npm test` and `npm run typecheck`.
 4. Run `npm start` to launch the Electron shell.
-5. Run `npm run smoke:electron` to verify the renderer/preload IPC handshake in a headless Electron session.
+5. Run `npm run smoke:electron` to verify the renderer/preload IPC handshake and create/list/reload persistence in a headless Electron session.
 
 ## Repository safety
 
@@ -59,11 +59,12 @@ This repository is public. Assume every committed byte is public and may remain 
 
 ## Verification status
 
-GitHub Actions run `51768449905` completed successfully on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f`:
+GitHub Actions run `51769579199` completed successfully on commit `8d537428b6c4a1eb52fa87fb3556c7648f51fc75`:
 - locked dependency installation — PASS;
+- `npm audit --audit-level=high` — PASS, 0 vulnerabilities;
 - strict TypeScript/JSDoc typecheck — PASS;
 - automated tests — **44/44 PASS**;
-- Windows Electron runtime smoke — PASS;
+- Windows Electron 44.13.3 runtime smoke — PASS;
 - UI creates a design, lists it from IndexedDB, reloads the renderer and confirms the design persists — PASS.
 
 Production installer/ASAR validation, manual interactive GUI review, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
