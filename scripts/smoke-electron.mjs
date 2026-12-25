@@ -21,6 +21,8 @@ const child = spawn(
 );
 
 let childOutput = '';
+let childSpawnError = null;
+child.on('error', (error) => { childSpawnError = error; });
 child.stdout.setEncoding('utf8');
 child.stderr.setEncoding('utf8');
 child.stdout.on('data', (chunk) => { childOutput += chunk; });
@@ -30,8 +32,10 @@ const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, mil
 
 async function waitForPageTarget() {
   for (let attempt = 0; attempt < 80; attempt += 1) {
+    if (childSpawnError) throw childSpawnError;
     if (child.exitCode !== null) {
-      throw new Error(`Electron exited before opening a page.\n${childOutput}`);
+      throw new Error(`Electron exited before opening a page.
+${childOutput}`);
     }
     try {
       const response = await fetch(debuggingUrl);
@@ -45,7 +49,8 @@ async function waitForPageTarget() {
     }
     await delay(250);
   }
-  throw new Error(`Timed out waiting for Electron renderer.\n${childOutput}`);
+  throw new Error(`Timed out waiting for Electron renderer.
+${childOutput}`);
 }
 
 function connectDebugger(webSocketUrl) {
@@ -119,7 +124,8 @@ try {
   assert.equal(state?.title, 'OneMeet Next', 'Renderer document title should load.');
   assert.equal(state?.version, '0.1.0', 'Preload IPC should return the app version.');
   assert.equal(state?.status, 'Secure desktop shell ready', 'Renderer should complete the preload IPC handshake.');
-  process.stdout.write('PASS: Electron renderer, custom app protocol, preload bridge and app:get-version IPC are working.\n');
+  process.stdout.write('PASS: Electron renderer, custom app protocol, preload bridge and app:get-version IPC are working.
+');
 } finally {
   if (debuggerConnection?.socket.readyState === WebSocket.OPEN) debuggerConnection.socket.close();
   if (child.exitCode === null) child.kill();
