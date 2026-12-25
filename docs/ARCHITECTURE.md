@@ -5,7 +5,7 @@
 ## 1. High-level shape
 
 ```text
-React Renderer (untrusted UI)
+Browser-native Renderer (untrusted UI; Kit 3 components)
           |
    Narrow typed preload API
           |
