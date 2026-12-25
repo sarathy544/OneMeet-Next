@@ -45,3 +45,14 @@ test('does not call persistence when input validation fails', async () => {
   assert.equal(result.code, 'validation-failed');
   assert.equal(saveCalled, false);
 });
+
+test('returns a safe repository failure result', async () => {
+  const repository = {
+    async findById() { throw new Error('database path or stack must not escape'); },
+    async save() { throw new Error('not reached'); }
+  };
+
+  const result = await createDesign({ input: validInput(), designRepository: repository });
+  assert.equal(result.code, 'repository-failed');
+  assert.equal(JSON.stringify(result).includes('database path'), false);
+});
