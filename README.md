@@ -27,13 +27,13 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 9. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
 10. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
 11. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
-12. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
+12. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).\n13. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
 13. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
 14. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
 ## Technology direction
 
-Electron is the desktop runtime direction. React is not yet selected: the V3 renderer and current OneMeet Kit already contain substantial framework-neutral UI assets. ADR-0003 requires a representative editor/grid spike before locking the renderer. Domain and application logic must remain independent of the UI framework and Electron.
+Electron is the desktop runtime. The initial renderer strategy is browser-native HTML/CSS and ES modules using OneMeet Kit 3 components/tokens; React is not part of the initial foundation. New domain/application modules use strict TypeScript, with incremental JSDoc/TypeScript migration for existing JavaScript. See ADR-0005. Domain and application logic remain independent of the renderer and Electron.
 
 ## Repository safety
 
