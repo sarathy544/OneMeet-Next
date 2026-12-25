@@ -57,7 +57,6 @@ Implemented in the first slice:
 
 Remaining:
 - Electron runtime launch and IPC integration tests;
-- Electron runtime launch and IPC integration tests;
 - Windows packaged smoke test;
 - Kit Desktop 0.14 → 0.19 compatibility;
 - persistence/import prototype;
@@ -76,8 +75,7 @@ Committed:
 - focused domain, application, path-security and Electron static security tests.
 
 Next:
-1. complete and correct CI results;
-2. validate Electron shell on Windows;
+1. validate Electron shell on Windows;
 3. add runtime-validated IPC contracts for future capabilities;
 4. implement persistence repository adapter and versioned migrations;
 5. implement import staging and backup/restore;
