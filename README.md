@@ -20,7 +20,7 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 2. [Foundation Constitution](docs/FOUNDATION-CONSTITUTION.md) — engineering principles.
 3. [Architecture](docs/ARCHITECTURE.md) — logical architecture and boundaries.
 4. [Domain Model](docs/architecture/DOMAIN-MODEL.md) — target business model.
-4. [Build and Toolchain Baseline](docs/architecture/BUILD-AND-TOOLCHAIN.md).
+5. [Build and Toolchain Baseline](docs/architecture/BUILD-AND-TOOLCHAIN.md).
 6. [Persistence and File Formats](docs/architecture/PERSISTENCE-AND-FILE-FORMATS.md).
 7. [Printing and Preflight](docs/architecture/PRINTING-AND-PREFLIGHT.md).
 8. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).
