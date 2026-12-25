@@ -46,7 +46,7 @@ Accepted:
 - strict TypeScript checking, with a temporary JSDoc-typed JavaScript bootstrap;
 - IndexedDB behind repository ports;
 - Node built-in tests and Playwright for browser/E2E;
-- pinned Electron 44.7.0 and TypeScript 7.1.2.
+- pinned Electron 44.13.3 and TypeScript 7.1.2.
 
 Implemented:
 - secure custom app protocol, renderer-root and realpath checks;
@@ -65,7 +65,7 @@ Remaining:
 
 ## Phase 3 — Foundation implementation
 
-**Status: First working label-design slice committed; CI PASS on `90ad9fef11d11e801de71fd1d34a6816aaa7328f`.**
+**Status: First working label-design slice committed; CI PASS on `8d537428b6c4a1eb52fa87fb3556c7648f51fc75`.**
 
 Committed:
 - npm manifest and lockfile;
