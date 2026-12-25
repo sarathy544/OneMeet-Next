@@ -115,6 +115,6 @@ Use staged steps: detect type → enforce size/limits → parse in an isolated/w
 
 Use structured, privacy-conscious logs with correlation IDs for imports and print jobs. Redact payloads and personal data. Make diagnostics actionable without recording sensitive label content by default.
 
-## 12. Decisions still required
+## 12. Detailed architecture contracts\n\n- [Domain Model](architecture/DOMAIN-MODEL.md)\n- [Persistence and File Formats](architecture/PERSISTENCE-AND-FILE-FORMATS.md)\n- [Printing and Preflight](architecture/PRINTING-AND-PREFLIGHT.md)\n- [Electron IPC Contract](architecture/ELECTRON-IPC-CONTRACT.md)\n- [Editor Interaction Contract](architecture/EDITOR-INTERACTION-CONTRACT.md)\n\n## 13. Decisions still required
 
 See ADR-0002. Package manager, workspace, bundler, state library, database, runtime validation library, UI kit, test runner, logging, packaging, and auto-update mechanism are not selected by this document.
