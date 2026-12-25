@@ -34,8 +34,7 @@ async function waitForPageTarget() {
   for (let attempt = 0; attempt < 80; attempt += 1) {
     if (childSpawnError) throw childSpawnError;
     if (child.exitCode !== null) {
-      throw new Error(`Electron exited before opening a page.
-${childOutput}`);
+      throw new Error(`Electron exited before opening a page.\n${childOutput}`);
     }
     try {
       const response = await fetch(debuggingUrl);
@@ -49,8 +48,7 @@ ${childOutput}`);
     }
     await delay(250);
   }
-  throw new Error(`Timed out waiting for Electron renderer.
-${childOutput}`);
+  throw new Error(`Timed out waiting for Electron renderer.\n${childOutput}`);
 }
 
 function connectDebugger(webSocketUrl) {
@@ -99,21 +97,26 @@ try {
   const page = await waitForPageTarget();
   debuggerConnection = await connectDebugger(page.webSocketDebuggerUrl);
   await debuggerConnection.send('Runtime.enable');
+  await debuggerConnection.send('Page.enable');
+
+  async function evaluate(expression) {
+    const response = await debuggerConnection.send('Runtime.evaluate', {
+      expression,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (response.exceptionDetails) throw new Error('Renderer evaluation failed.');
+    return response.result?.value;
+  }
 
   let state = null;
   for (let attempt = 0; attempt < 40; attempt += 1) {
     try {
-      const response = await debuggerConnection.send('Runtime.evaluate', {
-        expression: `(async () => ({
-          title: document.title,
-          version: await window.oneMeet.app.getVersion(),
-          status: document.getElementById('runtime-status')?.textContent
-        }))()`,
-        awaitPromise: true,
-        returnByValue: true
-      });
-      if (response.exceptionDetails) throw new Error('Renderer evaluation failed.');
-      state = response.result?.value;
+      state = await evaluate(`(async () => ({
+        title: document.title,
+        version: await window.oneMeet.app.getVersion(),
+        status: document.getElementById('runtime-status')?.textContent
+      }))()`);
       if (state?.title === 'OneMeet Next' && state?.version && state?.status === 'Secure desktop shell ready') break;
     } catch {
       // The renderer/preload bridge may still be initialising.
@@ -124,7 +127,52 @@ try {
   assert.equal(state?.title, 'OneMeet Next', 'Renderer document title should load.');
   assert.equal(state?.version, '0.1.0', 'Preload IPC should return the app version.');
   assert.equal(state?.status, 'Secure desktop shell ready', 'Renderer should complete the preload IPC handshake.');
-  process.stdout.write('PASS: Electron renderer, custom app protocol, preload bridge and app:get-version IPC are working.' + String.fromCharCode(10));
+
+  const smokeName = await evaluate(`(() => {
+    const name = 'OneMeet CI Smoke Label';
+    const form = document.getElementById('design-form');
+    if (!form) throw new Error('Design form is missing.');
+    document.getElementById('design-name').value = name;
+    document.getElementById('design-width').value = '50 mm';
+    document.getElementById('design-height').value = '30 mm';
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    return name;
+  })()`);
+
+  let savedState = null;
+  for (let attempt = 0; attempt < 80; attempt += 1) {
+    try {
+      savedState = await evaluate(`(() => ({
+        status: document.getElementById('design-status')?.textContent,
+        items: [...document.querySelectorAll('#design-list li')].map((item) => item.textContent)
+      }))()`);
+      if (savedState?.items?.some((item) => item.includes(${JSON.stringify(smokeName)}))) break;
+    } catch {
+      // Wait for the IndexedDB write and list refresh.
+    }
+    await delay(250);
+  }
+  assert.ok(savedState?.items?.some((item) => item.includes(smokeName)), 'A newly created design should be listed.');
+
+  await debuggerConnection.send('Page.reload', { ignoreCache: true });
+  let persistedState = null;
+  for (let attempt = 0; attempt < 80; attempt += 1) {
+    try {
+      persistedState = await evaluate(`(() => ({
+        status: document.getElementById('design-status')?.textContent,
+        items: [...document.querySelectorAll('#design-list li')].map((item) => item.textContent)
+      }))()`);
+      if (persistedState?.items?.some((item) => item.includes(${JSON.stringify(smokeName)}))) break;
+    } catch {
+      // The new document may still be loading.
+    }
+    await delay(250);
+  }
+  assert.ok(
+    persistedState?.items?.some((item) => item.includes(smokeName)),
+    'The design should remain available after a renderer reload.'
+  );
+  process.stdout.write('PASS: Electron renderer, preload IPC, IndexedDB create/list and reload persistence are working.' + String.fromCharCode(10));
 } finally {
   if (debuggerConnection?.socket.readyState === WebSocket.OPEN) debuggerConnection.socket.close();
   if (child.exitCode === null) child.kill();
