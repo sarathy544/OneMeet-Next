@@ -6,7 +6,7 @@
 
 ## Context
 
-The source audit established that OneMeet QR Code V3 and the current OneMeet Kit already contain a substantial browser-native UI/component system, design tokens, accessibility rules, editor/grid behaviours and tests. The current Kit is the shared UI foundation across OneMeet projects. A React-first rewrite would make much of that UI non-reusable and would add migration cost before demonstrating a concrete benefit.
+The source audit established that OneMeet QR Code V3 embeds Web Kit 3.1.1, and its 677-file manifest matches the current OneMeet Kit Web 3.1.1 manifest exactly. The Kit already contains a substantial browser-native UI/component system, design tokens, accessibility rules, editor/grid behaviours and tests. The current Kit is the shared UI foundation across OneMeet projects. A React-first rewrite would make much of that UI non-reusable and would add migration cost before demonstrating a concrete benefit.
 
 The latest V3 improvement plan dated 2026-12-25 recommends JSDoc `@ts-check` first, then TypeScript module by module, followed by ES modules and tree-shaking. The Kit itself already contains TypeScript source alongside JavaScript components.
 
