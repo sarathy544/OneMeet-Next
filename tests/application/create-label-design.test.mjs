@@ -56,3 +56,18 @@ test('returns a safe repository failure result', async () => {
   assert.equal(result.code, 'repository-failed');
   assert.equal(JSON.stringify(result).includes('database path'), false);
 });
+
+test('maps a persistence duplicate conflict to the domain result', async () => {
+  const repository = {
+    async findById() { return null; },
+    async save() {
+      const error = new Error('internal database detail');
+      error.code = 'duplicate-id';
+      throw error;
+    }
+  };
+
+  const result = await createDesign({ input: validInput(), designRepository: repository });
+  assert.equal(result.code, 'duplicate-id');
+  assert.equal(JSON.stringify(result).includes('internal database detail'), false);
+});
