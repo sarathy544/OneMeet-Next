@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: foundation-checks-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   foundation:
     name: Typecheck and test foundation
