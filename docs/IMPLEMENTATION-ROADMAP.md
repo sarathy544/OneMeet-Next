@@ -38,7 +38,7 @@ Remaining:
 
 ## Phase 2 — Architecture validation
 
-**Status: architecture decisions accepted; initial shell and pure domain/application slice implemented.**
+**Status: Initial architecture validated by automated checks and Windows headless Electron smoke; packaged/manual validation remains.**
 
 Accepted:
 - Electron + browser-native HTML/CSS/ES modules;
@@ -48,39 +48,40 @@ Accepted:
 - Node built-in tests and Playwright for browser/E2E;
 - pinned Electron 44.7.0 and TypeScript 7.1.2.
 
-Implemented in the first slice:
-- secure custom app protocol and renderer root checks;
-- strict CSP and deny-by-default permissions;
+Implemented:
+- secure custom app protocol, renderer-root and realpath checks;
+- strict CSP, deny-by-default permissions, blocked external navigation/redirects/popups/webviews;
 - narrow preload bridge and sender/frame/origin validation;
 - measurement parsing, label-design validation and mm-to-dot conversion;
-- application use case behind a repository port.
+- application use case behind a repository port;
+- IndexedDB design repository with versioned store creation, validation, add-only writes and safe failure codes.
 
 Remaining:
 - negative IPC integration tests and manual interactive GUI review;
-- Windows packaged smoke test;
+- packaged Windows/ASAR smoke test;
 - Kit Desktop 0.14 → 0.19 compatibility;
-- persistence/import prototype;
+- persistence migration, import staging and backup/restore;
 - editor geometry and print-rendering prototype.
 
 ## Phase 3 — Foundation implementation
 
-**Status: initial code slice committed; CI PASS on `060c53cd87dfa6e489bdc1bd32330458a411f470`.**
+**Status: First implementation slice committed; CI PASS on `e21752769a2bf02c72da2e3f5a0420fc03d115f8`.**
 
 Committed:
-- npm manifest and package lock;
-- least-privilege CI workflow;
-- secure Electron main/preload shell;
-- browser-native starter renderer;
-- domain/application primitives;
-- focused domain, application, path-security and Electron static security tests.
+- npm manifest and lockfile;
+- least-privilege Linux and Windows CI jobs;
+- secure Electron main/preload shell and browser-native starter renderer;
+- domain/application primitives and explicit design repository port;
+- IndexedDB design repository adapter;
+- strict typecheck and focused domain, application, persistence, path-security and Electron tests.
 
 Next:
-1. validate packaged Windows build and manual interactive GUI behaviour;
-3. add runtime-validated IPC contracts for future capabilities;
-4. implement persistence repository adapter and versioned migrations;
-5. implement import staging and backup/restore;
-6. add structured error and redacted diagnostics model;
-7. evaluate OneMeet Kit Web 3.1.1 integration and Desktop Kit compatibility.
+1. add negative IPC integration tests and manual interactive GUI review;
+2. validate packaged Windows build and ASAR path behaviour;
+3. add versioned persistence migrations and project schema registry;
+4. implement staged import and backup/restore;
+5. add structured error and redacted diagnostics model;
+6. evaluate OneMeet Kit Web 3.1.1 integration and Desktop Kit compatibility.
 
 ## Phase 4 — Core product migration
 
