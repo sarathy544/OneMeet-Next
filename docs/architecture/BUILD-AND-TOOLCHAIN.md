@@ -1,14 +1,14 @@
 # Build and Toolchain Baseline
 
 - **Status:** accepted initial baseline; Electron/TypeScript versions and lockfile are committed.
-- **Validation:** GitHub Actions completed dependency installation, strict typecheck and all 27 Node tests successfully on commit `060c53cd87dfa6e489bdc1bd32330458a411f470`. Windows runtime validation remains pending.
+- **Validation:** Linux CI and Windows headless Electron smoke passed on commit `e21752769a2bf02c72da2e3f5a0420fc03d115f8`.
 
 ## 1. Runtime and package management
 
 | Item | Baseline | Reason |
 |---|---|---|
 | Package manager | npm | Existing OneMeet repositories use npm and package-lock |
-| Node.js | 22.12+ | Electron 44.7.0 and TypeScript 7.1.2 support this baseline |
+| Node.js | 22.12+ | Electron 44.7.0 requirement |
 | Desktop runtime | Electron 44.7.0 | pinned exact version |
 | Renderer | browser-native HTML/CSS + ES modules | aligns with OneMeet Kit Web 3.1.1; no React rewrite |
 | Domain/application | strict TypeScript checking | strict compiler options; JSDoc bootstrap modules initially |
@@ -34,7 +34,8 @@ V3 root also declares `xlsx ^0.18.5`; it is not included in OneMeet Next and req
 - `npm run test:domain` — focused domain tests.
 - `npm run test:security` — focused asset-path and Electron shell security tests.
 - `npm run test:docs` — required-file and local Markdown-link checks.
-- `npm run typecheck` — strict TypeScript checking of JSDoc-typed domain/application and renderer modules.
+- `npm run typecheck` — strict TypeScript checking of JSDoc-typed domain/application, persistence and renderer modules.
+- `npm run smoke:electron` — headless Electron renderer/preload/IPC smoke.
 
 ## 4. TypeScript configuration
 
@@ -52,19 +53,16 @@ The first modules are directly executable `.mjs` files with JSDoc contracts. New
 
 ## 5. CI behaviour
 
-GitHub Actions:
-1. checks out the repository;
-2. sets Node 22.16.0;
-3. runs `npm ci --ignore-scripts --no-audit --no-fund`;
-4. runs `npm run typecheck`;
-5. runs `npm test`.
+The workflow has two jobs:
+1. Linux: `npm ci --ignore-scripts`, strict typecheck and all Node tests.
+2. Windows: `npm ci` with the Electron runtime binary, then launch Electron headlessly and verify the renderer, custom app protocol, preload bridge and app-version IPC.
 
-Electron's install script is intentionally skipped in this first CI job because the job does not launch the Electron GUI. This keeps the domain/security checks independent from the large runtime binary download. A later Windows runtime job must install Electron normally and exercise the real shell.
+The Linux job skips Electron's install script because it does not launch the GUI. The Windows job installs Electron normally and exercises the actual runtime.
 
 ## 6. Remaining validation
 
-- CI PASS on `cebb6beaf56edd1cfdea5da1c58ca64935548d3f`: dependency install, strict typecheck and 27 tests.
-- Windows headless Electron smoke PASS: custom app protocol, renderer document, preload bridge and app-version IPC.
+- CI PASS: dependency install, strict typecheck and 33 tests on the referenced commit.
+- Windows headless Electron runtime smoke PASS.
 - Still required: packaged ASAR path test, manual interactive GUI review, negative IPC integration tests and installer smoke.
 - Add Vite only when the Kit ESM integration/build spike requires it.
 - Add Playwright and axe-core when real editor UI components are introduced.
