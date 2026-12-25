@@ -9,11 +9,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const mainPath = path.join(root, 'apps/desktop/src/main.cjs');
 const preloadPath = path.join(root, 'apps/desktop/src/preload.cjs');
 const smokePath = path.join(root, 'scripts/smoke-electron.mjs');
+const ipcGuardPath = path.join(root, 'apps/desktop/src/security/ipc-guard.cjs');
 const main = fs.readFileSync(mainPath, 'utf8');
 const preload = fs.readFileSync(preloadPath, 'utf8');
 
 test('Electron main and preload have valid JavaScript syntax', () => {
-  for (const file of [mainPath, preloadPath, smokePath]) {
+  for (const file of [mainPath, preloadPath, smokePath, ipcGuardPath]) {
     const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
   }
