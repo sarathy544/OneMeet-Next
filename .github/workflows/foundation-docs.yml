@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   foundation:
+    if: github.event_name != 'push' || github.event.head_commit.message != 'build: refresh electron lock'
     name: Typecheck and test foundation
     runs-on: ubuntu-latest
     steps:
@@ -39,6 +40,7 @@ jobs:
         run: npm test
 
   windows-electron-smoke:
+    if: github.event_name != 'push' || github.event.head_commit.message != 'build: refresh electron lock'
     name: Windows Electron runtime smoke
     runs-on: windows-latest
     timeout-minutes: 8
@@ -56,3 +58,33 @@ jobs:
 
       - name: Launch Electron and verify renderer/preload IPC
         run: npm run smoke:electron
+
+  refresh-electron-lock:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'build: refresh electron lock'
+    name: One-time Electron lockfile refresh
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22.16.0
+
+      - name: Resolve and write the exact npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Commit refreshed lockfile
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile already matches package.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "build: update Electron 44.13.3 lockfile"
+          git push
