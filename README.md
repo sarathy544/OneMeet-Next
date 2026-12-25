@@ -45,10 +45,19 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 
 Electron is the desktop runtime. The initial renderer strategy is browser-native HTML/CSS and ES modules using OneMeet Kit 3 components/tokens; React is not part of the initial foundation. New domain/application modules use strict TypeScript, with incremental JSDoc/TypeScript migration for existing JavaScript. See ADR-0005. Domain and application logic remain independent of the renderer and Electron.
 
-## Run the foundation locally\n\n1. Install Node.js 22.12 or newer (Electron 44.7.0 requirement).\n2. Run `npm ci`.\n3. Run `npm test` and `npm run typecheck`.\n4. Run `npm start` to launch the Electron shell.\n\nThe first CI check uses `npm ci --ignore-scripts` because it only needs the Node tests and TypeScript compiler; it deliberately does not download the Electron runtime binary.\n\n## Repository safety
+## Run the foundation locally
+
+1. Install Node.js 22.12 or newer (Electron 44.7.0 requirement).
+2. Run `npm ci`.
+3. Run `npm test` and `npm run typecheck`.
+4. Run `npm start` to launch the Electron shell.
+
+The first CI check uses `npm ci --ignore-scripts` because it only needs the Node tests and TypeScript compiler; it deliberately does not download the Electron runtime binary.
+
+## Repository safety
 
 This repository is public. Assume every committed byte is public and may remain in Git history. The source repositories inspected for this audit were private. Do not copy private source code, confidential assets, signing material, customer data, private logs, or production databases here. Public visibility does not provide unlimited GitHub Actions or runner usage.
 
-## Current verification status
+## Verification status
 
-The source audit was performed through repository tree and selected-file inspection. No source test suite, build, dependency scan, physical printer test, or application runtime test has been run as part of that audit. Every later quality claim must state the exact evidence.
+The source audit was performed through repository tree and selected-file inspection. The new domain, application, Electron security and documentation checks are now part of GitHub Actions. Their latest run is pending; do not treat the implementation as passing until the run completes. Electron GUI launch, Windows packaging, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
