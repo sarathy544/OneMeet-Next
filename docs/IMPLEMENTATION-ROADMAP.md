@@ -6,7 +6,7 @@ Proceed in small evidence-backed phases. Architecture and toolchain ADRs are acc
 
 ## Phase 0 — Foundation documentation
 
-<badge color="success">Complete</badge>
+**Status: Complete**
 
 - repository-wide AI instructions;
 - constitution and logical architecture;
@@ -16,7 +16,7 @@ Proceed in small evidence-backed phases. Architecture and toolchain ADRs are acc
 
 ## Phase 1 — Source audit and inventory
 
-<badge color="warning">In progress</badge>
+**Status: In progress**
 
 Completed:
 - recursive trees and source baselines recorded;
@@ -38,7 +38,7 @@ Remaining:
 
 ## Phase 2 — Architecture validation
 
-<badge color="warning">Partially complete</badge>
+**Status: Partially complete**
 
 Accepted:
 - Electron + browser-native HTML/CSS/ES modules;
@@ -65,7 +65,7 @@ Remaining:
 
 ## Phase 3 — Foundation implementation
 
-<badge color="warning">In progress</badge>
+**Status: In progress**
 
 Committed:
 - npm manifest and package lock;
