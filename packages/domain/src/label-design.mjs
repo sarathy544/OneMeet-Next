@@ -54,7 +54,7 @@ export function createLabelDesign(input) {
     errors.push({ field: 'height', code: height.code, message: height.message });
   }
 
-  if (errors.length > 0) return { ok: false, errors };
+  if (errors.length > 0 || !width.ok || !height.ok) return { ok: false, errors };
 
   return {
     ok: true,
