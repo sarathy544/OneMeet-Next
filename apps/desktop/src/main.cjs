@@ -3,7 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { app, BrowserWindow, ipcMain, protocol, session } = require('electron');
-const { resolveAssetPath, isPathInsideRoot } = require('./security/asset-path.cjs');
+const { resolveApplicationAssetPath, isPathInsideRoot } = require('./security/asset-path.cjs');
 const { isTrustedAppUrl, isAuthorizedMainFrameSender } = require('./security/ipc-guard.cjs');
 
 const APP_SCHEME = 'app';
@@ -92,15 +92,14 @@ async function serveRendererAsset(request) {
     return new Response('Forbidden', { status: 403 });
   }
 
-  const rendererRoot = path.resolve(app.getAppPath(), 'apps', 'desktop', 'src', 'renderer');
-  const resolved = resolveAssetPath(rendererRoot, url.pathname);
+  const resolved = resolveApplicationAssetPath(app.getAppPath(), url.pathname);
   if (!resolved.ok) {
     const status = resolved.code === 'path-outside-root' ? 403 : 400;
     return new Response(status === 403 ? 'Forbidden' : 'Bad request', { status });
   }
 
   try {
-    const realRoot = await fs.realpath(rendererRoot);
+    const realRoot = await fs.realpath(resolved.rootPath);
     const realFile = await fs.realpath(resolved.filePath);
     if (!isPathInsideRoot(realRoot, realFile)) {
       return new Response('Forbidden', { status: 403 });
