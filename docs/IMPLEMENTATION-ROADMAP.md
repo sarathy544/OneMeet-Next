@@ -65,18 +65,19 @@ Remaining:
 
 ## Phase 3 — Foundation implementation
 
-**Status: First implementation slice committed; CI PASS on `e21752769a2bf02c72da2e3f5a0420fc03d115f8`.**
+**Status: First working label-design slice committed; CI PASS on `90ad9fef11d11e801de71fd1d34a6816aaa7328f`.**
 
 Committed:
 - npm manifest and lockfile;
 - least-privilege Linux and Windows CI jobs;
 - secure Electron main/preload shell and browser-native starter renderer;
 - domain/application primitives and explicit design repository port;
-- IndexedDB design repository adapter;
-- strict typecheck and focused domain, application, persistence, path-security and Electron tests.
+- IndexedDB design repository adapter with validated list/read and add-only write;
+- first UI flow to create/list a design and verify persistence after renderer reload;
+- strict typecheck and focused domain, application, persistence, path-security and Electron tests (44 PASS).
 
 Next:
-1. add negative IPC integration tests and manual interactive GUI review;
+1. add manual interactive GUI review and deeper IPC integration tests;
 2. validate packaged Windows build and ASAR path behaviour;
 3. add versioned persistence migrations and project schema registry;
 4. implement staged import and backup/restore;
