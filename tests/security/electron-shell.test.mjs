@@ -12,6 +12,7 @@ const smokePath = path.join(root, 'scripts/smoke-electron.mjs');
 const ipcGuardPath = path.join(root, 'apps/desktop/src/security/ipc-guard.cjs');
 const main = fs.readFileSync(mainPath, 'utf8');
 const preload = fs.readFileSync(preloadPath, 'utf8');
+const ipcGuard = fs.readFileSync(ipcGuardPath, 'utf8');
 
 test('Electron main and preload have valid JavaScript syntax', () => {
   for (const file of [mainPath, preloadPath, smokePath, ipcGuardPath]) {
@@ -48,7 +49,8 @@ test('CSP disallows remote connections, plugins and unsafe evaluation', () => {
 });
 
 test('IPC validates the exact main frame and trusted app origin', () => {
-  assert.match(main, /event\.sender !== window\.webContents/);
-  assert.match(main, /frame !== window\.webContents\.mainFrame/);
-  assert.match(main, /!isTrustedAppUrl\(frame\.url\)/);
+  assert.match(main, /isAuthorizedMainFrameSender\(event, window\)/);
+  assert.match(ipcGuard, /event\.sender === window\.webContents/);
+  assert.match(ipcGuard, /frame === window\.webContents\.mainFrame/);
+  assert.match(ipcGuard, /isTrustedAppUrl\(frame\.url\)/);
 });
