@@ -20,24 +20,25 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 2. [Foundation Constitution](docs/FOUNDATION-CONSTITUTION.md) — engineering principles.
 3. [Architecture](docs/ARCHITECTURE.md) — logical architecture and boundaries.
 4. [Domain Model](docs/architecture/DOMAIN-MODEL.md) — target business model.
-5. [Persistence and File Formats](docs/architecture/PERSISTENCE-AND-FILE-FORMATS.md).
-6. [Printing and Preflight](docs/architecture/PRINTING-AND-PREFLIGHT.md).
-7. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).
-8. [Editor Interaction Contract](docs/architecture/EDITOR-INTERACTION-CONTRACT.md).
-8. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
-9. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
-10. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
-11. [Architecture decisions](docs/decisions/) — decisions and proposals.
-12. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
-13. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
-14. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
-15. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
-16. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
-17. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
-18. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
-19. [Test Baseline and Evidence](docs/audit/TEST-BASELINE-AND-EVIDENCE.md).
-20. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
-21. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
+4. [Build and Toolchain Baseline](docs/architecture/BUILD-AND-TOOLCHAIN.md).
+6. [Persistence and File Formats](docs/architecture/PERSISTENCE-AND-FILE-FORMATS.md).
+7. [Printing and Preflight](docs/architecture/PRINTING-AND-PREFLIGHT.md).
+8. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).
+9. [Editor Interaction Contract](docs/architecture/EDITOR-INTERACTION-CONTRACT.md).
+10. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
+11. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
+12. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
+13. [Architecture decisions](docs/decisions/) — decisions and proposals.
+14. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
+15. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
+16. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
+17. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
+18. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
+19. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
+20. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
+21. [Test Baseline and Evidence](docs/audit/TEST-BASELINE-AND-EVIDENCE.md).
+22. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
+23. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
 ## Technology direction
 
