@@ -7,13 +7,7 @@ import { createLabelDesign } from '../../domain/src/label-design.mjs';
 /**
  * Application use case. Persistence is supplied through a repository port.
  *
- * @param {{
- *   input: unknown,
- *   designRepository: {
- *     findById(id: string): Promise<unknown>,
- *     save(design: import('../../domain/src/label-design.mjs').LabelDesign): Promise<void>
- *   }
- * }} request
+ * @param {{ input: unknown, designRepository: DesignRepository }} request
  * @returns {Promise<{ ok: true, design: import('../../domain/src/label-design.mjs').LabelDesign } | { ok: false, code: string, errors?: unknown[] }>}
  */
 export async function createDesign(request) {
