@@ -27,14 +27,14 @@ The key is intentionally not stored in the repository. Without it, these tests a
 
 ## 3. OneMeet Next foundation CI evidence
 
-GitHub Actions run `51767421638` on commit `e21752769a2bf02c72da2e3f5a0420fc03d115f8` completed successfully:
+GitHub Actions run `51768449905` on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f` completed successfully:
 - Linux: `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`;
-- Windows: `npm ci` with Electron runtime, then headless Electron renderer/preload/IPC smoke;
-- 33 Node tests passed;
+- Windows: `npm ci` with Electron runtime, then Electron renderer/preload/IPC and IndexedDB persistence smoke;
+- 44 Node tests passed;
 - strict TypeScript/JSDoc typecheck passed;
-- Electron renderer loaded and `app:get-version` IPC returned the expected version.
+- Electron UI created a label design, listed it from IndexedDB, reloaded the renderer and confirmed persistence.
 
-This validates the initial OneMeet Next foundation only. It does not validate the V3 source test suite, production packaging, physical printer output or barcode/QR scan reliability.
+This validates the initial OneMeet Next foundation and first design vertical slice only. It does not validate the V3 source test suite, production packaging, physical printer output or barcode/QR scan reliability.
 
 ## 4. Audit execution record
 
