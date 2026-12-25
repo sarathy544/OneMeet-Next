@@ -65,7 +65,7 @@ async function initialiseShell() {
 
 designForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!nameInput || !widthInput || !heightInput) return;
+  if (!designForm || !nameInput || !widthInput || !heightInput) return;
 
   const submitButton = designForm.querySelector('button[type="submit"]');
   if (submitButton) submitButton.disabled = true;
