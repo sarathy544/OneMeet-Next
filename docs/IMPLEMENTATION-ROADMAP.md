@@ -38,7 +38,7 @@ Remaining:
 
 ## Phase 2 — Architecture validation
 
-**Status: Partially complete**
+**Status: architecture decisions accepted; initial shell and pure domain/application slice implemented.**
 
 Accepted:
 - Electron + browser-native HTML/CSS/ES modules;
@@ -56,7 +56,7 @@ Implemented in the first slice:
 - application use case behind a repository port.
 
 Remaining:
-- completed CI typecheck/test evidence;
+- Electron runtime launch and IPC integration tests;
 - Electron runtime launch and IPC integration tests;
 - Windows packaged smoke test;
 - Kit Desktop 0.14 → 0.19 compatibility;
@@ -65,7 +65,7 @@ Remaining:
 
 ## Phase 3 — Foundation implementation
 
-**Status: In progress**
+**Status: initial code slice committed; CI PASS on `060c53cd87dfa6e489bdc1bd32330458a411f470`.**
 
 Committed:
 - npm manifest and package lock;
