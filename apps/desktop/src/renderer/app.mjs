@@ -1,5 +1,7 @@
-const versionNode = document.querySelector('#app-version');
-const statusNode = document.querySelector('#runtime-status');
+const versionNode = document.getElementById('app-version');
+const statusNode = document.getElementById('runtime-status');
+
+if (!versionNode || !statusNode) throw new Error('Required shell status elements are missing.');
 
 async function initialiseShell() {
   if (!window.oneMeet?.app?.getVersion) {
