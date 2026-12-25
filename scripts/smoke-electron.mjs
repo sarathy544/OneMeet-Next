@@ -124,8 +124,7 @@ try {
   assert.equal(state?.title, 'OneMeet Next', 'Renderer document title should load.');
   assert.equal(state?.version, '0.1.0', 'Preload IPC should return the app version.');
   assert.equal(state?.status, 'Secure desktop shell ready', 'Renderer should complete the preload IPC handshake.');
-  process.stdout.write('PASS: Electron renderer, custom app protocol, preload bridge and app:get-version IPC are working.
-');
+  process.stdout.write('PASS: Electron renderer, custom app protocol, preload bridge and app:get-version IPC are working.' + String.fromCharCode(10));
 } finally {
   if (debuggerConnection?.socket.readyState === WebSocket.OPEN) debuggerConnection.socket.close();
   if (child.exitCode === null) child.kill();
