@@ -15,7 +15,7 @@ Implement the first slice with:
 - context isolation, sandbox, no Node integration, strict CSP, deny-by-default permissions, blocked external navigation/redirects/popups and webviews;
 - a narrow preload API with one version query and exact sender/main-frame/origin validation;
 - pure domain functions for measurement parsing, label-design creation and mm-to-printer-dot conversion;
-- one application use case that depends on a repository port rather than a database;
+- one application use case that depends on a repository port rather than a database;\n- JSDoc-typed `.mjs` domain/application modules checked with TypeScript `strict` and `checkJs` as a temporary directly executable bootstrap; new substantial modules should use `.ts`;
 - Node's built-in test runner for domain, application, asset-path and static Electron security regression tests.
 
 ## Explicit non-goals
