@@ -1,7 +1,7 @@
 # Build and Toolchain Baseline
 
 - **Status:** accepted initial baseline; Electron/TypeScript versions and lockfile are committed.
-- **Validation:** GitHub Actions is the execution environment for dependency installation and typecheck; Windows runtime validation remains pending.
+- **Validation:** GitHub Actions completed dependency installation, strict typecheck and all 27 Node tests successfully on commit `060c53cd87dfa6e489bdc1bd32330458a411f470`. Windows runtime validation remains pending.
 
 ## 1. Runtime and package management
 
