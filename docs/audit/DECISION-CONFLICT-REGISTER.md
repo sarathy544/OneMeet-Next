@@ -36,7 +36,7 @@ The final state machine and wording must be captured in a new accepted ADR and t
 
 **Resolution for OneMeet Next:** do not silently copy or upgrade either snapshot. Produce a compatibility matrix for the changed modules and take only an explicitly selected, tested version.
 
-## 2. Conflict precedence
+## C-004 — Web Kit version claim versus pinned manifest\n\n**Controls plan/handover:** says QR Code 3 is still on Web Kit 2.32.1 and recommends moving it to Kit 3.\n\n**Pinned V3 repository evidence:** `Custom Label/kit/VERSION` says 3.1.1. The V3 embedded `Custom Label/kit/MANIFEST.json` and current Kit `web/MANIFEST.json` both declare 3.1.1 and match all 677 file paths and hashes.\n\n**Resolution for OneMeet Next:** treat the pinned repository manifest as the baseline. The old 2.32.1 statement is stale or describes an earlier working state. Do not repeat a Web Kit 3 migration. Desktop Kit remains a separate 0.14.0 → 0.19.0 compatibility question.\n\n## 2. Conflict precedence
 
 For product behaviour, use this order:
 1. latest explicit owner decision that says it replaces/supersedes earlier rules;
