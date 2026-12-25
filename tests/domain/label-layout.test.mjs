@@ -33,6 +33,11 @@ test('finds items outside the label without changing their geometry', () => {
   assert.equal(design.items[1].xMm, 45);
 });
 
+test('reports malformed null items instead of throwing', () => {
+  const findings = findOutOfBoundsItems({ widthMm: 50, heightMm: 30, items: [null] });
+  assert.equal(findings[0].code, 'geometry.invalid');
+});
+
 test('reports invalid item geometry as a finding', () => {
   const findings = findOutOfBoundsItems({
     widthMm: 50,
