@@ -43,7 +43,36 @@ function resolveAssetPath(rendererRoot, requestPath) {
     return { ok: false, code: 'path-outside-root' };
   }
 
-  return { ok: true, filePath: candidate };
+  return { ok: true, filePath: candidate, rootPath: root };
+}
+
+function resolveApplicationAssetPath(appRoot, requestPath) {
+  const mappings = [
+    {
+      prefix: '/packages/domain/src/',
+      root: path.resolve(appRoot, 'packages', 'domain', 'src')
+    },
+    {
+      prefix: '/packages/application/src/',
+      root: path.resolve(appRoot, 'packages', 'application', 'src')
+    },
+    {
+      prefix: '/adapters/persistence/indexeddb/',
+      root: path.resolve(appRoot, 'adapters', 'persistence', 'indexeddb')
+    },
+    {
+      prefix: '/',
+      root: path.resolve(appRoot, 'apps', 'desktop', 'src', 'renderer')
+    }
+  ];
+
+  const mapping = mappings.find((entry) => requestPath.startsWith(entry.prefix));
+  if (!mapping) return { ok: false, code: 'not-allowlisted' };
+
+  const localPath = mapping.prefix === '/'
+    ? requestPath
+    : `/${requestPath.slice(mapping.prefix.length)}`;
+  return resolveAssetPath(mapping.root, localPath);
 }
 
 function isPathInsideRoot(rendererRoot, candidatePath) {
@@ -56,4 +85,4 @@ function isPathInsideRoot(rendererRoot, candidatePath) {
     && !path.isAbsolute(relative);
 }
 
-module.exports = { resolveAssetPath, isPathInsideRoot };
+module.exports = { resolveAssetPath, resolveApplicationAssetPath, isPathInsideRoot };
