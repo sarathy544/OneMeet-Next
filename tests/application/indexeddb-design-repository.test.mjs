@@ -96,3 +96,35 @@ test('fails clearly when IndexedDB is unavailable', () => {
     (error) => error instanceof PersistenceError && error.code === 'unavailable'
   );
 });
+
+test('rejects a blocked schema upgrade and closes a late connection', async () => {
+  let closed = false;
+  const database = { close() { closed = true; } };
+  const blockedFactory = {
+    open() {
+      const request = { result: database, onupgradeneeded: null, onerror: null, onblocked: null, onsuccess: null };
+      queueMicrotask(() => {
+        request.onblocked?.();
+        request.onsuccess?.();
+      });
+      return request;
+    }
+  };
+  const repository = new IndexedDbDesignRepository({ indexedDBFactory: blockedFactory });
+
+  await assert.rejects(
+    repository.open(),
+    (error) => error instanceof PersistenceError && error.code === 'upgrade-blocked'
+  );
+  assert.equal(closed, true);
+});
+
+test('rejects an empty database name', () => {
+  assert.throws(
+    () => new IndexedDbDesignRepository({
+      indexedDBFactory: new FakeIndexedDB(),
+      databaseName: ' '
+    }),
+    (error) => error instanceof PersistenceError && error.code === 'invalid-database-name'
+  );
+});
