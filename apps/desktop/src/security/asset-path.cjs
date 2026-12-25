@@ -46,4 +46,14 @@ function resolveAssetPath(rendererRoot, requestPath) {
   return { ok: true, filePath: candidate };
 }
 
-module.exports = { resolveAssetPath };
+function isPathInsideRoot(rendererRoot, candidatePath) {
+  const root = path.resolve(rendererRoot);
+  const candidate = path.resolve(candidatePath);
+  const relative = path.relative(root, candidate);
+  return relative !== ''
+    && relative !== '..'
+    && !relative.startsWith(`..${path.sep}`)
+    && !path.isAbsolute(relative);
+}
+
+module.exports = { resolveAssetPath, isPathInsideRoot };
