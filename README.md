@@ -2,7 +2,7 @@
 
 OneMeet Next is the new foundation for the OneMeet product family. The repository is being built in evidence-backed phases: governance, source audit, architecture validation, secure foundation, then product migration.
 
-**Status:** Foundation documentation and initial source audit committed. No product implementation or feature parity is claimed yet.
+**Status:** Initial executable foundation slice committed: Electron shell, narrow preload bridge, domain/application primitives, strict JSDoc typecheck configuration, locked dependencies and automated tests. Product feature parity is not claimed.
 
 ## Source baselines
 
@@ -25,26 +25,27 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 7. [Printing and Preflight](docs/architecture/PRINTING-AND-PREFLIGHT.md).
 8. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).
 9. [Editor Interaction Contract](docs/architecture/EDITOR-INTERACTION-CONTRACT.md).
-10. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
-11. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
-12. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
-13. [Architecture decisions](docs/decisions/) — decisions and proposals.
-14. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
-15. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
-16. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
-17. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
-18. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
-19. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
-20. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
-21. [Test Baseline and Evidence](docs/audit/TEST-BASELINE-AND-EVIDENCE.md).
-22. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
-23. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
+10. [Electron Shell Threat Model](docs/architecture/ELECTRON-SHELL-THREAT-MODEL.md).
+11. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
+12. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
+13. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
+14. [Architecture decisions](docs/decisions/) — decisions and proposals.
+15. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
+16. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
+17. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
+18. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
+19. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
+20. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
+21. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
+22. [Test Baseline and Evidence](docs/audit/TEST-BASELINE-AND-EVIDENCE.md).
+23. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
+24. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
 ## Technology direction
 
 Electron is the desktop runtime. The initial renderer strategy is browser-native HTML/CSS and ES modules using OneMeet Kit 3 components/tokens; React is not part of the initial foundation. New domain/application modules use strict TypeScript, with incremental JSDoc/TypeScript migration for existing JavaScript. See ADR-0005. Domain and application logic remain independent of the renderer and Electron.
 
-## Repository safety
+## Run the foundation locally\n\n1. Install Node.js 22.12 or newer (Electron 44.7.0 requirement).\n2. Run `npm ci`.\n3. Run `npm test` and `npm run typecheck`.\n4. Run `npm start` to launch the Electron shell.\n\nThe first CI check uses `npm ci --ignore-scripts` because it only needs the Node tests and TypeScript compiler; it deliberately does not download the Electron runtime binary.\n\n## Repository safety
 
 This repository is public. Assume every committed byte is public and may remain in Git history. The source repositories inspected for this audit were private. Do not copy private source code, confidential assets, signing material, customer data, private logs, or production databases here. Public visibility does not provide unlimited GitHub Actions or runner usage.
 
