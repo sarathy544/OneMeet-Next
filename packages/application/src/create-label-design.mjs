@@ -26,7 +26,10 @@ export async function createDesign(request) {
 
     await request.designRepository.save(validation.value);
     return { ok: true, design: validation.value };
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'duplicate-id') {
+      return { ok: false, code: 'duplicate-id' };
+    }
     return { ok: false, code: 'repository-failed' };
   }
 }
