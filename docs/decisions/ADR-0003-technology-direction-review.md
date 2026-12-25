@@ -1,6 +1,6 @@
 # ADR-0003: Re-evaluate UI and Language Choice Against OneMeet Sources
 
-- **Status:** Proposed — required before application scaffold
+- **Status:** Superseded by ADR-0005
 - **Date:** 2026-12-25
 - **Supersedes:** none; qualifies ADR-0002
 
