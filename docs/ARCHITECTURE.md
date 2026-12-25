@@ -1,0 +1,120 @@
+# Target Architecture
+
+**Status:** logical target and constraints. Concrete toolchain choices remain subject to ADRs and validation spikes.
+
+## 1. High-level shape
+
+```text
+React Renderer (untrusted UI)
+          |
+   Narrow typed preload API
+          |
+Electron Main (privileged boundary)
+          |
+Application use cases / orchestration
+          |
+Domain policies and model
+          |
+Ports (interfaces) <---- Infrastructure adapters
+                         |-- persistence
+                         |-- filesystem
+                         |-- import/export
+                         |-- printing
+                         |-- platform services
+```
+
+The diagram is logical: application/domain code should not be placed inside the Electron main process merely because it is convenient. The main process is a security and platform boundary, not the home for all business logic.
+
+## 2. Proposed repository shape
+
+This is a candidate structure. Do not create every folder mechanically before the package-manager, build, and workspace ADRs are accepted.
+
+```text
+apps/
+  desktop/
+    electron/
+      main/
+      preload/
+    renderer/
+packages/
+  domain/
+  application/
+  contracts/
+  validation/
+  design-tokens/
+  ui/
+  test-support/
+adapters/
+  persistence/
+  filesystem/
+  document-import/
+  printing/
+  platform/
+tests/
+  integration/
+  e2e/
+  security/
+  fixtures/
+docs/
+  decisions/
+  domain/
+  migration/
+tooling/
+```
+
+## 3. Electron security boundary
+
+- Renderer: no Node integration and no unrestricted Electron APIs.
+- Main: owns filesystem, native dialogs, printer access, updates, and other privileged capabilities.
+- Preload: exposes the smallest allow-listed API needed by the UI.
+- IPC: validate sender/frame, origin where applicable, channel, payload schema, size, and permission on every privileged request.
+- Apply a restrictive Content Security Policy; do not use remote executable code or unsafe evaluation.
+- Deny permissions by default unless a specific, reviewed feature needs them.
+- Block or explicitly mediate untrusted navigation and new-window requests.
+- File paths must be resolved and checked against approved roots; do not trust renderer-supplied paths.
+
+## 4. Application and domain
+
+Use cases should describe user goals such as creating a label project, importing a data source, generating a QR code, validating a proof, and submitting a print job. They should depend on interfaces, not concrete database or Electron APIs.
+
+Domain objects should enforce invariants such as valid dimensions, supported symbology settings, object bounds, and valid data mappings. Keep pure calculations deterministic and independently testable.
+
+## 5. State management
+
+Separate:
+- durable project/domain state;
+- transient editor interaction state (selection, hover, zoom, active tool);
+- server/platform query state;
+- form and validation state.
+
+Choose a state library only after a spike using representative editor interactions, undo/redo, large data sets, and testability. Do not let UI state become the canonical persisted model.
+
+## 6. Persistence and file formats
+
+The persistence technology is intentionally undecided. Evaluate local-first/offline requirements, transaction needs, migration complexity, file portability, concurrency, recovery, and test support.
+
+Persisted project and interchange formats must be versioned. Imports must validate structure, size, media type, references, and compatibility before changing existing data. Use transactional or staged import so a failed import does not leave partial state. Provide backup and restore tests.
+
+## 7. Rendering and geometry
+
+Define canonical document units and centralise conversion to screen pixels and printer dots. Keep layout calculations separate from canvas rendering. Use deterministic geometry and explicit font/asset resolution. Test rounding, scaling, rotation, clipping, margins, and high-DPI behaviour.
+
+## 8. QR and barcode
+
+Treat encoding, symbology constraints, rendering, and verification as separate responsibilities. Validate payload length and supported options. Preserve quiet zones and minimum module sizes. Test generated output with independent decoders and physical scan checks where relevant. Do not assume a visually correct preview guarantees a reliable printed scan.
+
+## 9. Printing adapter
+
+The application submits a domain-level print job to a port. The adapter maps it to operating-system/printer capabilities. Capture printer identity, media, DPI, orientation, scaling, and job diagnostics. Distinguish submitted from physically completed; represent uncertain outcomes explicitly.
+
+## 10. Import pipeline
+
+Use staged steps: detect type → enforce size/limits → parse in an isolated/worker context where appropriate → validate schema and references → preview mapping → approve → commit atomically. Protect against path traversal, archive bombs, malformed files, malicious SVG/HTML, formulas, macros, and external references.
+
+## 11. Observability
+
+Use structured, privacy-conscious logs with correlation IDs for imports and print jobs. Redact payloads and personal data. Make diagnostics actionable without recording sensitive label content by default.
+
+## 12. Decisions still required
+
+See ADR-0002. Package manager, workspace, bundler, state library, database, runtime validation library, UI kit, test runner, logging, packaging, and auto-update mechanism are not selected by this document.
