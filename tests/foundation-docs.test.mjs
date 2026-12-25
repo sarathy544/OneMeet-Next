@@ -11,6 +11,7 @@ const REQUIRED = [
   "AGENTS.md",
   "CLAUDE.md",
   "package.json",
+  "scripts/smoke-electron.mjs",
   "package-lock.json",
   "tsconfig.json",
   "tests/run-tests.mjs",
