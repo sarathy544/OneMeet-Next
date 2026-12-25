@@ -53,7 +53,7 @@ For these hard-stop cases, prepare the safe analysis and report exactly what own
 
 ## 4. Engineering rules
 
-- New application code should use strict TypeScript unless an approved ADR says otherwise.
+- New application code should use strict TypeScript. The first bootstrap slice uses JSDoc-typed `.mjs` modules under `checkJs` and `strict` as a transitional, directly executable foundation; new substantial modules should be `.ts`.
 - Keep domain and application logic independent of the renderer/UI framework, Electron, the database, filesystem, and printer SDKs.
 - Enforce dependency inversion through explicit ports and adapters.
 - UI components must not directly access persistence, filesystem, or privileged operating-system APIs.
