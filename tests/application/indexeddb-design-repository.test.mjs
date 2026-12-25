@@ -128,3 +128,15 @@ test('rejects an empty database name', () => {
     (error) => error instanceof PersistenceError && error.code === 'invalid-database-name'
   );
 });
+
+test('lists saved designs in the repository', async () => {
+  const repository = new IndexedDbDesignRepository({
+    indexedDBFactory: new FakeIndexedDB(),
+    databaseName: 'list-test'
+  });
+  await repository.save(makeDesign('design_list_a'));
+  await repository.save(makeDesign('design_list_b'));
+
+  const designs = await repository.list();
+  assert.deepEqual(designs.map((design) => design.id), ['design_list_a', 'design_list_b']);
+});
