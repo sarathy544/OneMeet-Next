@@ -68,8 +68,73 @@ h1 { max-width: 760px; margin: 16px 0; font-size: clamp(38px, 6vw, 68px); line-h
 .card-state { color: var(--accent); font-size: 11px; }
 .footer { min-height: 54px; border-top: 1px solid var(--line); border-bottom: 0; }
 
+
+.workspace {
+  width: min(100%, 1120px);
+  margin: 0 auto 72px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(23, 35, 56, .72);
+}
+.workspace-heading h2 { margin: 10px 0 8px; font-size: 28px; }
+.workspace-heading .intro { margin-top: 0; font-size: 14px; }
+.design-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 28px;
+}
+.design-form label { display: grid; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.design-form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  background: rgba(8, 15, 27, .7);
+  font: inherit;
+  font-size: 14px;
+}
+.design-form input:focus-visible, .design-form button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.design-form button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  color: #101827;
+  background: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.design-form button:disabled { opacity: .55; cursor: wait; }
+.design-status { min-height: 20px; margin: 20px 0 10px; color: var(--muted); font-size: 12px; }
+.design-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.design-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: rgba(8, 15, 27, .45);
+  font-size: 13px;
+}
+.design-list .design-dimensions { color: var(--muted); font-variant-numeric: tabular-nums; }
+
 @media (max-width: 760px) {
   .topbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; }
   .foundation-grid { grid-template-columns: 1fr; }
+  .design-form { grid-template-columns: 1fr; }
+  .workspace { padding: 20px; }
   .welcome { padding: 54px 0; }
 }
