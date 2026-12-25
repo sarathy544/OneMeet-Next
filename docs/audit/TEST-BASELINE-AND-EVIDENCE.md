@@ -59,7 +59,7 @@ A source test file existing is not evidence that it passes. A test command must 
 - Run the full suite only at the agreed promotion/release gate or when the owner explicitly authorises it.
 - Record exact commands, runtime versions, test counts and PASS/FAIL/BLOCKED/NOT RUN status.
 
-## 5. Audit execution record
+## 5. OneMeet Next foundation CI evidence\n\nGitHub Actions run `51766630832` on commit `060c53cd87dfa6e489bdc1bd32330458a411f470` completed successfully. It ran `npm ci --ignore-scripts`, `npm run typecheck`, and `npm test`; all 27 tests passed. This is evidence for the OneMeet Next foundation tests only, not the V3 source suite or physical printer behaviour.\n\n## 6. Audit execution record
 
 For this OneMeet Next source audit:
 - repository tree and selected source files were inspected remotely;
