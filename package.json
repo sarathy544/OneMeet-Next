@@ -1,0 +1,17 @@
+{
+  "name": "onemeet-next",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OneMeet Next desktop foundation",
+  "type": "module",
+  "scripts": {
+    "start": "electron apps/desktop/src/main.cjs",
+    "test": "node --test tests",
+    "test:docs": "node --test tests/foundation-docs.test.mjs",
+    "test:domain": "node --test tests/domain",
+    "test:security": "node --test tests/security"
+  },
+  "devDependencies": {
+    "electron": "44.7.0"
+  }
+}
