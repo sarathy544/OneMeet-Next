@@ -35,7 +35,8 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 16. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
 17. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
 18. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
-19. [Test Baseline and Evidence](docs/audit/TEST-BASELINE-AND-EVIDENCE.md).\n20. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
+19. [Test Baseline and Evidence](docs/audit/TEST-BASELINE-AND-EVIDENCE.md).
+20. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
 21. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
 ## Technology direction
