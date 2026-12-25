@@ -1,15 +1,15 @@
 # Build and Toolchain Baseline
 
 - **Status:** accepted initial baseline; Electron/TypeScript versions and lockfile are committed.
-- **Validation:** Linux CI and Windows Electron/IndexedDB smoke passed on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f` (44 tests, strict typecheck, create/list/reload persistence).
+- **Validation:** Linux CI and Windows Electron/IndexedDB smoke passed on commit `8d537428b6c4a1eb52fa87fb3556c7648f51fc75` (44 tests, strict typecheck, 0 high vulnerabilities, create/list/reload persistence).
 
 ## 1. Runtime and package management
 
 | Item | Baseline | Reason |
 |---|---|---|
 | Package manager | npm | Existing OneMeet repositories use npm and package-lock |
-| Node.js | 22.12+ | Electron 44.7.0 requirement |
-| Desktop runtime | Electron 44.7.0 | pinned exact version |
+| Node.js | 22.12+ | Electron 44.13.3 requirement |
+| Desktop runtime | Electron 44.13.3 | pinned exact version |
 | Renderer | browser-native HTML/CSS + ES modules | aligns with OneMeet Kit Web 3.1.1; no React rewrite |
 | Domain/application | strict TypeScript checking | strict compiler options; JSDoc bootstrap modules initially |
 | Test runner | Node built-in test | no test framework dependency for pure logic |
@@ -18,7 +18,7 @@
 ## 2. Pinned dependencies
 
 The current package manifest pins:
-- Electron 44.7.0;
+- Electron 44.13.3;
 - TypeScript 7.1.2.
 
 The committed npm lockfile contains Electron's transitive dependencies and all TypeScript 7.1.2 platform-specific optional packages. CI uses `npm ci`; it does not resolve floating dependency ranges.
@@ -61,7 +61,7 @@ The Linux job skips Electron's install script because it does not launch the GUI
 
 ## 6. Remaining validation
 
-- CI PASS: dependency install, strict typecheck and 44 tests on the referenced commit.
+- CI PASS: dependency install, npm audit (0 vulnerabilities), strict typecheck and 44 tests on the referenced commit.
 - Windows Electron smoke PASS, including actual IndexedDB create/list and renderer reload persistence.
 - Still required: packaged ASAR path test, manual interactive GUI review, negative IPC integration tests and installer smoke.
 - Add Vite only when the Kit ESM integration/build spike requires it.
