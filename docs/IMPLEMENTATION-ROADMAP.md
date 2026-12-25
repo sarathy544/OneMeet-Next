@@ -38,7 +38,7 @@ Remaining:
 
 ## Phase 2 — Architecture validation
 
-**Status: Initial architecture validated by automated checks and Windows headless Electron smoke; packaged/manual validation remains.**
+**Status: Initial architecture validated by automated checks, high-severity dependency audit and Windows Electron/IndexedDB smoke; packaged/manual validation remains.**
 
 Accepted:
 - Electron + browser-native HTML/CSS/ES modules;
@@ -65,7 +65,7 @@ Remaining:
 
 ## Phase 3 — Foundation implementation
 
-**Status: First working label-design slice committed; CI PASS on `8d537428b6c4a1eb52fa87fb3556c7648f51fc75`.**
+**Status: First working label-design slice committed; CI PASS on `8d537428b6c4a1eb52fa87fb3556c7648f51fc75` (44 tests, 0 vulnerabilities).**
 
 Committed:
 - npm manifest and lockfile;
