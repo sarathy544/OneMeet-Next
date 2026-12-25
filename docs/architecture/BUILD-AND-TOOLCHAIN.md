@@ -1,7 +1,7 @@
 # Build and Toolchain Baseline
 
 - **Status:** accepted initial baseline; Electron/TypeScript versions and lockfile are committed.
-- **Validation:** Linux CI and Windows headless Electron smoke passed on commit `e21752769a2bf02c72da2e3f5a0420fc03d115f8`.
+- **Validation:** Linux CI and Windows Electron/IndexedDB smoke passed on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f` (44 tests, strict typecheck, create/list/reload persistence).
 
 ## 1. Runtime and package management
 
@@ -61,8 +61,8 @@ The Linux job skips Electron's install script because it does not launch the GUI
 
 ## 6. Remaining validation
 
-- CI PASS: dependency install, strict typecheck and 33 tests on the referenced commit.
-- Windows headless Electron runtime smoke PASS.
+- CI PASS: dependency install, strict typecheck and 44 tests on the referenced commit.
+- Windows Electron smoke PASS, including actual IndexedDB create/list and renderer reload persistence.
 - Still required: packaged ASAR path test, manual interactive GUI review, negative IPC integration tests and installer smoke.
 - Add Vite only when the Kit ESM integration/build spike requires it.
 - Add Playwright and axe-core when real editor UI components are introduced.
