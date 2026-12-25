@@ -42,12 +42,14 @@ export function createLabelDesign(input) {
     errors.push({ field: 'name', code: 'too-long', message: `Design name cannot exceed ${MAX_NAME_LENGTH} characters.` });
   }
 
-  const width = parseLengthMm(value.width, { minMm: 1, maxMm: 1000 });
+  const widthInput = typeof value.width === 'string' || typeof value.width === 'number' ? value.width : Number.NaN;
+  const width = parseLengthMm(widthInput, { minMm: 1, maxMm: 1000 });
   if (!width.ok) {
     errors.push({ field: 'width', code: width.code, message: width.message });
   }
 
-  const height = parseLengthMm(value.height, { minMm: 1, maxMm: 1000 });
+  const heightInput = typeof value.height === 'string' || typeof value.height === 'number' ? value.height : Number.NaN;
+  const height = parseLengthMm(heightInput, { minMm: 1, maxMm: 1000 });
   if (!height.ok) {
     errors.push({ field: 'height', code: height.code, message: height.message });
   }
