@@ -19,19 +19,23 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 1. [AGENTS.md](AGENTS.md) — mandatory model-agnostic instructions.
 2. [Foundation Constitution](docs/FOUNDATION-CONSTITUTION.md) — engineering principles.
 3. [Architecture](docs/ARCHITECTURE.md) — logical architecture and boundaries.
-4. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
-5. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
-6. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
-7. [Architecture decisions](docs/decisions/) — decisions and proposals.
-8. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
-9. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
-10. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
-11. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
-12. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
-13. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
-14. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
-15. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
-16. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
+4. [Domain Model](docs/architecture/DOMAIN-MODEL.md) — target business model.
+5. [Persistence and File Formats](docs/architecture/PERSISTENCE-AND-FILE-FORMATS.md).
+6. [Printing and Preflight](docs/architecture/PRINTING-AND-PREFLIGHT.md).
+7. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).
+8. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
+9. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
+10. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
+11. [Architecture decisions](docs/decisions/) — decisions and proposals.
+12. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
+13. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
+14. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
+15. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
+16. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
+17. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
+18. [Kit Compatibility Report](docs/audit/KIT-COMPATIBILITY-REPORT.md).
+19. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
+20. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
 ## Technology direction
 
