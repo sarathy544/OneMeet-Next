@@ -104,6 +104,16 @@ class FakeObjectStore {
     return request;
   }
 
+  getAll() {
+    const request = { result: undefined, error: null, onsuccess: null, onerror: null };
+    queueMicrotask(() => {
+      request.result = [...this.store.records.values()].map((record) => structuredClone(record));
+      request.onsuccess?.({ target: request });
+      this.transaction.complete();
+    });
+    return request;
+  }
+
   add(record) {
     const request = { result: undefined, error: null, onsuccess: null, onerror: null };
     queueMicrotask(() => {
