@@ -63,9 +63,9 @@ Electron's install script is intentionally skipped in this first CI job because 
 
 ## 6. Remaining validation
 
-- Confirm a completed CI run passes dependency installation, typecheck and tests.
-- Launch the Electron app on Windows and verify custom app protocol, CSP, preload and IPC.
-- Test packaging and ASAR path behaviour on Windows.
+- CI PASS on `cebb6beaf56edd1cfdea5da1c58ca64935548d3f`: dependency install, strict typecheck and 27 tests.
+- Windows headless Electron smoke PASS: custom app protocol, renderer document, preload bridge and app-version IPC.
+- Still required: packaged ASAR path test, manual interactive GUI review, negative IPC integration tests and installer smoke.
 - Add Vite only when the Kit ESM integration/build spike requires it.
 - Add Playwright and axe-core when real editor UI components are introduced.
 - Run dependency vulnerability and licence review before adding any product dependency.
