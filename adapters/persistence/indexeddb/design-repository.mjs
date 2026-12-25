@@ -162,6 +162,38 @@ export class IndexedDbDesignRepository {
   }
 
   /**
+   * @returns {Promise<Array<import('../../../packages/domain/src/label-design.mjs').LabelDesign>>}
+   */
+  async list() {
+    const database = await this.open();
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction(DESIGN_STORE, 'readonly');
+      const request = transaction.objectStore(DESIGN_STORE).getAll();
+      /** @type {unknown[]} */
+      let records = [];
+
+      request.onsuccess = () => {
+        records = request.result ?? [];
+      };
+      request.onerror = () => {
+        reject(new PersistenceError('read-failed', 'Unable to list label designs.'));
+      };
+      transaction.onabort = () => {
+        reject(new PersistenceError('read-failed', 'The label design list was cancelled.'));
+      };
+      transaction.oncomplete = () => {
+        try {
+          resolve(records.map((record) => deserializeDesign(record)));
+        } catch (error) {
+          reject(error instanceof PersistenceError
+            ? error
+            : new PersistenceError('invalid-record', 'Stored label design failed validation.'));
+        }
+      };
+    });
+  }
+
+  /**
    * Add-only persistence prevents a stale application-level lookup from
    * overwriting an existing design ID.
    *
