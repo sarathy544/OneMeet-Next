@@ -18,9 +18,9 @@ Inspect the actual repository state and current branch. Never assume a previous 
 
 ## 2. Authority and approvals
 
-The project owner is the final decision-maker. AI agents may analyse, recommend, plan, implement approved scope, and report evidence; they may not silently redefine product requirements or architecture.
+The project owner is the final decision-maker. On 2026-12-25 the owner explicitly authorised autonomous continuation of OneMeet Next work without asking for routine phase-by-phase permission. This is standing permission to inspect, document, make reversible engineering decisions, implement, verify, and commit normal project changes in this repository.
 
-For non-trivial work, produce a plan that states:
+For each non-trivial task, write or update a plan/ADR that states:
 - goal and user-visible behaviour;
 - current evidence and assumptions;
 - files/modules expected to change;
@@ -29,9 +29,18 @@ For non-trivial work, produce a plan that states:
 - tests and acceptance criteria;
 - items explicitly out of scope.
 
-Wait for explicit owner approval before implementation when the work changes architecture, data formats, persistence, security boundaries, licensing/authentication, printing behaviour, migration semantics, or multiple modules.
+Do not stop to ask for routine approval when a safe, reversible next step is available. Prefer a documented ADR and a small, testable implementation over repeated permission requests. Where evidence is incomplete, record the uncertainty and choose a reversible path. Do not silently change product behaviour.
 
-Do not commit, push, merge, publish a release, change repository visibility/settings, alter source repositories, or perform destructive operations unless explicitly authorised.
+This standing permission does NOT authorise:
+- deleting or overwriting user data or source assets;
+- force-push, destructive history rewrite, or changing repository visibility/settings;
+- modifying the three source repositories;
+- copying private source code, confidential assets, or signing material into this public repository;
+- creating, exposing, or handling production secrets/private keys;
+- changing licensing, authentication, payment, signing, or update trust in a way that could affect customers;
+- publishing releases/installers or incurring paid/recurring service costs.
+
+For these hard-stop cases, prepare the safe analysis and report exactly what owner action is required. Normal commits to OneMeet Next are authorised as part of the autonomous workflow.
 
 ## 3. Source repositories are references only
 
