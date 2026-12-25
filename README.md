@@ -1,8 +1,8 @@
 # OneMeet Next
 
-OneMeet Next is the new foundation for the OneMeet product family. The repository is being built in evidence-backed phases: governance, source audit, architecture validation, secure foundation, then product migration.
+OneMeet Next is the new foundation for the OneMeet product family. Work proceeds in evidence-backed phases: governance, source audit, architecture validation, secure foundation, then product migration.
 
-**Status:** Initial executable foundation slice committed: Electron shell, narrow preload bridge, domain/application primitives, strict JSDoc typecheck configuration, locked dependencies and automated tests. Product feature parity is not claimed.
+**Status:** Initial executable foundation is committed. It includes a secure Electron shell, narrow preload bridge, domain/application primitives, an IndexedDB design repository adapter, strict typechecking and automated tests. Product feature parity is not claimed.
 
 ## Source baselines
 
@@ -29,7 +29,7 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 11. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
 12. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
 13. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
-14. [Architecture decisions](docs/decisions/) — decisions and proposals.
+14. [Architecture decisions](docs/decisions/) — accepted and proposed decisions.
 15. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md).
 16. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
 17. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
@@ -51,8 +51,7 @@ Electron is the desktop runtime. The target renderer strategy is browser-native 
 2. Run `npm ci`.
 3. Run `npm test` and `npm run typecheck`.
 4. Run `npm start` to launch the Electron shell.
-
-The first CI check uses `npm ci --ignore-scripts` because it only needs the Node tests and TypeScript compiler; it deliberately does not download the Electron runtime binary.
+5. Run `npm run smoke:electron` to verify the renderer/preload IPC handshake in a headless Electron session.
 
 ## Repository safety
 
@@ -60,4 +59,10 @@ This repository is public. Assume every committed byte is public and may remain 
 
 ## Verification status
 
-The source audit was performed through repository tree and selected-file inspection. GitHub Actions run `npm ci --ignore-scripts`, strict typecheck and the Node test suite. Run `51766630832` completed successfully on commit `060c53cd87dfa6e489bdc1bd32330458a411f470`: dependency install PASS, typecheck PASS, 27 tests PASS. Electron GUI launch, Windows packaging, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
+GitHub Actions run `51767421638` completed successfully on commit `e21752769a2bf02c72da2e3f5a0420fc03d115f8`:
+- locked dependency installation — PASS;
+- strict TypeScript/JSDoc typecheck — PASS;
+- automated tests — **33/33 PASS**;
+- Windows Electron headless runtime smoke — PASS (renderer loaded, preload bridge responded, app-version IPC returned).
+
+Production installer/ASAR validation, manual interactive GUI review, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
