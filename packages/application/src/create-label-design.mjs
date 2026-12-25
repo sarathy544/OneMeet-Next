@@ -24,11 +24,13 @@ export async function createDesign(request) {
     return { ok: false, code: 'validation-failed', errors: validation.errors };
   }
 
-  const existing = await request.designRepository.findById(validation.value.id);
-  if (existing) {
-    return { ok: false, code: 'duplicate-id' };
-  }
+  try {
+    const existing = await request.designRepository.findById(validation.value.id);
+    if (existing) return { ok: false, code: 'duplicate-id' };
 
-  await request.designRepository.save(validation.value);
-  return { ok: true, design: validation.value };
+    await request.designRepository.save(validation.value);
+    return { ok: true, design: validation.value };
+  } catch {
+    return { ok: false, code: 'repository-failed' };
+  }
 }
