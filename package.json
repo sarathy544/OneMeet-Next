@@ -5,7 +5,7 @@
   "description": "OneMeet Next desktop foundation",
   "type": "module",
   "scripts": {
-    "start": "electron apps/desktop/src/main.cjs",
+    "start": "electron .",
     "test": "node tests/run-tests.mjs",
     "test:docs": "node --test tests/foundation-docs.test.mjs",
     "test:domain": "node --test tests/domain/measurements.test.mjs tests/domain/label-design.test.mjs tests/domain/label-layout.test.mjs",
@@ -15,5 +15,9 @@
   "devDependencies": {
     "electron": "44.7.0",
     "typescript": "7.1.2"
+  },
+  "main": "apps/desktop/src/main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
