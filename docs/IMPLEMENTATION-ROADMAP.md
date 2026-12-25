@@ -15,11 +15,14 @@ Proceed in small evidence-backed phases. Do not start product implementation unt
 
 ## Phase 1 — Source audit and inventory
 
-**Status: initial pass complete; deep audit remains.**
+**Status: initial audit and key architecture evidence recorded; detailed feature tracing remains.**
 - recursive trees and source baselines recorded;
-- selected Kit and V3 instructions/manifests/package metadata inspected;
-- Electron shell, preload, CSP, IPC guard, payload validator and test runner inspected;
-- initial capability inventory and reuse candidates recorded.
+- V3 controls audit (about 200 findings) transferred as requirements;
+- Web Kit 3.1.1 manifest compared: all 677 files/hashes match current Kit;
+- Desktop Kit 0.14.0 compared with 0.19.0: 15 identical, 5 changed and 16 additional files;
+- Electron shell, preload, CSP, IPC guard, payload validator, IndexedDB store and backup format inspected;
+- latest print workflow conflicts resolved in favour of the newer owner instruction;
+- initial capability inventory, domain lifecycle and reuse candidates recorded.
 
 Remaining work:
 - map every IPC handler and exposed preload method;
@@ -32,16 +35,13 @@ Remaining work:
 
 ## Phase 2 — Architecture validation
 
-- compare renderer approaches (Kit-compatible JS vs React/TS);
-- validate Electron shell and preload contract;
-- validate domain/application package boundaries;
-- prototype persistence and import pipeline using synthetic V3 data;
-- prototype label geometry and print rendering;
-- record decision evidence and owner-approved ADR.
+**Direction accepted:** Electron + browser-native HTML/CSS/ES modules using OneMeet Kit 3.1.1; no React in the initial foundation; strict TypeScript for new domain/application code; IndexedDB behind repository ports; Node built-in tests and Playwright for browser/E2E. See ADR-0005 through ADR-0007.
+
+Remaining validation: secure Electron shell and preload contract; Kit Desktop 0.14 → 0.19 compatibility; synthetic persistence/import prototype; label geometry and print rendering; Windows packaging. Record exact evidence before calling the foundation validated.
 
 ## Phase 3 — Foundation implementation
 
-Only after Phase 2 approval:
+Proceed with original, non-confidential OneMeet Next code. Do not copy private source code or Kit files while this repository is public. Keep the first implementation small and testable:
 - repository toolchain and lockfile;
 - CI with least privilege;
 - secure Electron shell and narrow preload;
@@ -57,7 +57,7 @@ Recommended order:
 1. label document model and geometry;
 2. data tables and mapping/import;
 3. QR/barcode generation and verification;
-4. job/run/approval/frozen print set;
+4. job/run/frozen print set;
 5. PDF/native printing adapter;
 6. save/open/backup/restore;
 7. licensing/trial and update security;
