@@ -33,7 +33,7 @@ This slice does not implement:
 
 Asset paths are URL-decoded and checked for traversal, then canonical real paths are checked against the renderer root to prevent symlink escapes. Renderer permissions are denied by default. The preload exposes no generic IPC transport.
 
-The first CI gate runs `npm ci --ignore-scripts`, strict JSDoc typecheck and Node tests. Electron's runtime download is intentionally skipped in that CI job. Electron GUI launch and Windows packaging remain separate NOT RUN gates until the Windows runtime job is added.
+The Linux CI gate runs `npm ci --ignore-scripts`, strict JSDoc typecheck and Node tests. The Windows CI job installs Electron normally and launches the real Electron runtime headlessly; it verifies renderer load, preload bridge and `app:get-version` IPC. Manual interactive GUI review and packaged installer testing remain separate gates.
 
 ## Consequences
 
