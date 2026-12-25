@@ -22,7 +22,7 @@ Reconfirm and record exact commit SHAs before each migration wave. Do all new wo
 4. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature-by-feature migration.
 5. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic execution process.
 6. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
-7. [Architecture decisions](docs/decisions/) — accepted and proposed decisions.
+7. [Architecture decisions](docs/decisions/) — accepted and proposed decisions.\n8. [Source Repository Audit](docs/audit/SOURCE-REPOSITORY-AUDIT.md) — inspected source baselines and findings.\n9. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md) — first capability map.\n10. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md) — Kit and V3 reuse review.\n11. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md) — phases and exit evidence.
 
 ## Technology direction
 
