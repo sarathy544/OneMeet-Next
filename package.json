@@ -10,7 +10,8 @@
     "test:docs": "node --test tests/foundation-docs.test.mjs",
     "test:domain": "node --test tests/domain/measurements.test.mjs tests/domain/label-design.test.mjs tests/domain/label-layout.test.mjs",
     "test:security": "node --test tests/security/asset-path.test.mjs tests/security/electron-shell.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke:electron": "node scripts/smoke-electron.mjs"
   },
   "devDependencies": {
     "electron": "44.7.0",
