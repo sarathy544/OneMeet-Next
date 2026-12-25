@@ -118,7 +118,10 @@ Use structured, privacy-conscious logs with correlation IDs for imports and prin
 ## 12. Detailed architecture contracts
 
 - [Domain Model](architecture/DOMAIN-MODEL.md)
-- [Persistence and File Formats](architecture/PERSISTENCE-AND-FILE-FORMATS.md)\n- [Printing and Preflight](architecture/PRINTING-AND-PREFLIGHT.md)\n- [Electron IPC Contract](architecture/ELECTRON-IPC-CONTRACT.md)\n- [Editor Interaction Contract](architecture/EDITOR-INTERACTION-CONTRACT.md)
+- [Persistence and File Formats](architecture/PERSISTENCE-AND-FILE-FORMATS.md)
+- [Printing and Preflight](architecture/PRINTING-AND-PREFLIGHT.md)
+- [Electron IPC Contract](architecture/ELECTRON-IPC-CONTRACT.md)
+- [Editor Interaction Contract](architecture/EDITOR-INTERACTION-CONTRACT.md)
 
 ## 13. Decisions still required
 
