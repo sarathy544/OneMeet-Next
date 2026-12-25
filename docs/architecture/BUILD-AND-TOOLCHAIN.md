@@ -1,6 +1,6 @@
 # Build and Toolchain Baseline
 
-- Status: proposed implementation baseline; exact dependency lock and Windows validation are still required.
+- Status: accepted baseline; exact dependencies and lockfile are committed. Windows runtime validation remains required.
 - Evidence: V3 root package metadata and OneMeet Kit Web 3.1.1 package metadata inspected on 2026-12-25.
 
 ## 1. Runtime and package management
@@ -58,7 +58,7 @@ Recommended compiler settings:
 
 Do not apply strict settings to the entire existing Kit in one change. Its current migration tsconfig is intentionally more permissive while JavaScript moves to TypeScript.
 
-## 5. Required validation before dependency lock
+## 5. Remaining validation
 
 1. Verify Electron 44.7.0 with the chosen Node development version and supported Windows target.
 2. Build a minimal secure main/preload/renderer shell.
@@ -66,9 +66,14 @@ Do not apply strict settings to the entire existing Kit in one change. Its curre
 4. Type-check a pure domain package under the strict settings above.
 5. Run Node unit tests and one Playwright smoke test.
 6. Build a Windows package and verify preload/CSP/custom app origin.
-7. Generate and commit package-lock; then use `npm ci` in CI.
+7. Confirm `npm ci` and strict typecheck in GitHub Actions.
 8. Run dependency vulnerability and licence review before adopting SheetJS or any other third-party package.
 
-## 6. Environment limitation recorded
+## 6. Current implementation and validation status
 
-The current execution environment has Node 22.16.0 and global TypeScript 5.8.3, but external package registry and GitHub network access from the local container are unavailable. Therefore no dependency installation or package-lock generation has been claimed. GitHub repository writes are available through the connected integration. The first package-based CI run must verify the exact versions and lockfile before the toolchain is marked validated.
+- `package.json` pins Electron 44.7.0 and TypeScript 7.1.2.
+- `package-lock.json` is committed and contains the resolved transitive dependency metadata for both tools.
+- `tsconfig.json` enables `strict`, `checkJs`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` for domain/application and renderer modules.
+- CI runs `npm ci --ignore-scripts`, strict typecheck and Node tests. Electron's install script is skipped because the current CI job does not launch Electron.
+- The latest CI run must complete before npm install, typecheck and test status can be called PASS.
+- Electron runtime launch and Windows packaging remain NOT RUN.
