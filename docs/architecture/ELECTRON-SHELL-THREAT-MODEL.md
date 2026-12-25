@@ -47,7 +47,7 @@ The preload exposes only `oneMeet.app.getVersion()`. It does not expose generic 
 
 ## 5. Known limitations
 
-- The shell has not yet been launched in Electron; no packaged Windows smoke test has been run.
+- A Windows GitHub Actions headless Electron smoke test has launched the real runtime, loaded the `app://bundle` renderer, called the preload bridge and received `app.getVersion()` through IPC. No packaged installer or manual interactive GUI review has been performed.
 - Asset path checks have unit tests, but the custom protocol response path has not yet been exercised in a real Electron process.
 - No filesystem, printer, licensing, updater, external network or customer-data capability is implemented.
 - CSP and permission behaviour require packaged runtime verification.
