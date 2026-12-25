@@ -42,6 +42,32 @@
           </article>
         </div>
       </section>
+      <section class="workspace" aria-labelledby="design-heading">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">FIRST WORKING FEATURE</p>
+            <h2 id="design-heading">Label designs</h2>
+            <p class="intro">Create a local label design. Dimensions are stored in millimetres and validated before saving.</p>
+          </div>
+        </div>
+        <form id="design-form" class="design-form">
+          <label>
+            Design name
+            <input id="design-name" name="name" type="text" maxlength="120" autocomplete="off" required value="New label">
+          </label>
+          <label>
+            Width
+            <input id="design-width" name="width" type="text" inputmode="decimal" required value="50 mm">
+          </label>
+          <label>
+            Height
+            <input id="design-height" name="height" type="text" inputmode="decimal" required value="30 mm">
+          </label>
+          <button type="submit">Create design</button>
+        </form>
+        <p id="design-status" class="design-status" role="status" aria-live="polite">Local design storage is starting…</p>
+        <ul id="design-list" class="design-list" aria-label="Saved label designs"></ul>
+      </section>
       <footer class="footer">
         <span>OneMeet Next</span>
         <span id="app-version">Version unavailable</span>
