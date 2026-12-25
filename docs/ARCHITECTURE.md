@@ -1,6 +1,6 @@
 # Target Architecture
 
-**Status:** logical target and constraints. Concrete toolchain choices remain subject to ADRs and validation spikes.
+**Status:** accepted logical architecture with the first executable Electron/domain foundation implemented. See ADR-0005 through ADR-0008; product feature migration remains pending.
 
 ## 1. High-level shape
 
@@ -27,7 +27,7 @@ The diagram is logical: application/domain code should not be placed inside the 
 
 ## 2. Proposed repository shape
 
-This is a candidate structure. Do not create every folder mechanically before the package-manager, build, and workspace ADRs are accepted.
+This structure is being introduced incrementally. The first implemented paths are `apps/desktop/src`, `packages/domain/src`, `packages/application/src`, and `tests/`.
 
 ```text
 apps/
@@ -91,7 +91,7 @@ Choose a state library only after a spike using representative editor interactio
 
 ## 6. Persistence and file formats
 
-The persistence technology is intentionally undecided. Evaluate local-first/offline requirements, transaction needs, migration complexity, file portability, concurrency, recovery, and test support.
+IndexedDB is the accepted initial local persistence adapter, behind repository ports (ADR-0006). The adapter is not implemented yet. Evaluate transaction needs, migration complexity, file portability, concurrency, recovery, and test support before defining object stores.
 
 Persisted project and interchange formats must be versioned. Imports must validate structure, size, media type, references, and compatibility before changing existing data. Use transactional or staged import so a failed import does not leave partial state. Provide backup and restore tests.
 
@@ -122,6 +122,7 @@ Use structured, privacy-conscious logs with correlation IDs for imports and prin
 - [Printing and Preflight](architecture/PRINTING-AND-PREFLIGHT.md)
 - [Electron IPC Contract](architecture/ELECTRON-IPC-CONTRACT.md)
 - [Editor Interaction Contract](architecture/EDITOR-INTERACTION-CONTRACT.md)
+- [Electron Shell Threat Model](architecture/ELECTRON-SHELL-THREAT-MODEL.md)
 
 ## 13. Decisions still required
 
