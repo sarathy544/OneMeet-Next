@@ -43,7 +43,7 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 
 ## Technology direction
 
-Electron is the desktop runtime. The initial renderer strategy is browser-native HTML/CSS and ES modules using OneMeet Kit 3 components/tokens; React is not part of the initial foundation. New domain/application modules use strict TypeScript, with incremental JSDoc/TypeScript migration for existing JavaScript. See ADR-0005. Domain and application logic remain independent of the renderer and Electron.
+Electron is the desktop runtime. The target renderer strategy is browser-native HTML/CSS and ES modules with OneMeet Kit 3 components/tokens; React is not part of the initial foundation. The current starter screen is a small placeholder and does not yet import Kit assets. The domain/application bootstrap uses JSDoc modules checked with TypeScript strict settings; new substantial modules should use `.ts`. See ADR-0005 and ADR-0008.
 
 ## Run the foundation locally
 
@@ -60,4 +60,4 @@ This repository is public. Assume every committed byte is public and may remain 
 
 ## Verification status
 
-The source audit was performed through repository tree and selected-file inspection. The new domain, application, Electron security and documentation checks are now part of GitHub Actions. Their latest run is pending; do not treat the implementation as passing until the run completes. Electron GUI launch, Windows packaging, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
+The source audit was performed through repository tree and selected-file inspection. GitHub Actions run `npm ci --ignore-scripts`, strict typecheck and the Node test suite. Run `51766630832` completed successfully on commit `060c53cd87dfa6e489bdc1bd32330458a411f470`: dependency install PASS, typecheck PASS, 27 tests PASS. Electron GUI launch, Windows packaging, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
