@@ -22,7 +22,8 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 4. [Domain Model](docs/architecture/DOMAIN-MODEL.md) — target business model.
 5. [Persistence and File Formats](docs/architecture/PERSISTENCE-AND-FILE-FORMATS.md).
 6. [Printing and Preflight](docs/architecture/PRINTING-AND-PREFLIGHT.md).
-7. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).\n8. [Editor Interaction Contract](docs/architecture/EDITOR-INTERACTION-CONTRACT.md).
+7. [Electron IPC Contract](docs/architecture/ELECTRON-IPC-CONTRACT.md).
+8. [Editor Interaction Contract](docs/architecture/EDITOR-INTERACTION-CONTRACT.md).
 8. [Migration Strategy](docs/MIGRATION-STRATEGY.md) — safe feature migration.
 9. [AI Engineering Workflow](docs/AI-ENGINEERING-WORKFLOW.md) — model-agnostic workflow.
 10. [Quality Gates](docs/QUALITY-GATES.md) and [Security Baseline](docs/SECURITY-BASELINE.md).
