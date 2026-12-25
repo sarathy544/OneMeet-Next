@@ -9,6 +9,7 @@
  *
  * @typedef {object} DesignRepository
  * @property {(id: string) => Promise<LabelDesign | null>} findById
+ * @property {() => Promise<LabelDesign[]>} list
  * @property {(design: LabelDesign) => Promise<void>} save
  */
 
