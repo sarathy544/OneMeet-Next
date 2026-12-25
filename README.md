@@ -27,7 +27,8 @@ Reconfirm and record SHAs before each migration wave. All implementation belongs
 9. [V3 Feature Inventory](docs/audit/V3-FEATURE-INVENTORY.md).
 10. [Reuse Candidates](docs/audit/REUSE-CANDIDATES.md).
 11. [Electron/Data Boundary Map](docs/audit/ELECTRON-DATA-BOUNDARY-MAP.md).
-12. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).\n13. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
+12. [Domain Lifecycle Map](docs/audit/DOMAIN-LIFECYCLE-MAP.md).
+13. [V3 Controls Audit Transfer](docs/audit/V3-CONTROLS-AUDIT-TRANSFER.md).
 13. [Decision Conflict Register](docs/audit/DECISION-CONFLICT-REGISTER.md).
 14. [Implementation Roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
