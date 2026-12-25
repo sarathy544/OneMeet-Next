@@ -1,9 +1,10 @@
 const versionNode = document.getElementById('app-version');
 const statusNode = document.getElementById('runtime-status');
 
-if (!versionNode || !statusNode) throw new Error('Required shell status elements are missing.');
 
 async function initialiseShell() {
+  if (!versionNode || !statusNode) return;
+
   if (!window.oneMeet?.app?.getVersion) {
     statusNode.textContent = 'Desktop bridge unavailable';
     return;
