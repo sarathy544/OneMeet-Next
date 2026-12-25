@@ -6,7 +6,7 @@ Identify existing OneMeet assets that may reduce risk and duplicate work. A cand
 
 ## 1. OneMeet Kit candidates
 
-The inspected current Kit master tree is `8e518192b0a0469a54c61cb5a4fd964f20e4fbf4`. It contains:
+The inspected current Kit master tree is `8e518192b0a0469a54c61cb5a4fd964f20e4fbf4`. V3's embedded Web Kit 3.1.1 manifest is identical to current Web Kit 3.1.1 (677/677 files and hashes); its embedded Desktop Kit 0.14.0 differs from current Desktop Kit 0.19.0 (15 identical shared, 5 changed shared, 16 new files). See [Kit Compatibility Report](KIT-COMPATIBILITY-REPORT.md). It contains:
 - Electron desktop shell and security modules;
 - display and native printer adapters;
 - IPC guard and payload validation;
