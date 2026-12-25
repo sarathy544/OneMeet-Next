@@ -38,6 +38,7 @@ const REQUIRED = [
   "docs/architecture/ELECTRON-SHELL-THREAT-MODEL.md",
   "docs/decisions/ADR-0008-foundation-implementation-slice.md",
   "docs/decisions/ADR-0009-first-label-design-vertical-slice.md",
+  "docs/decisions/ADR-0010-electron-security-patch-upgrade.md",
   "docs/architecture/PERSISTENCE-AND-FILE-FORMATS.md",
   "docs/architecture/PRINTING-AND-PREFLIGHT.md",
   "docs/architecture/ELECTRON-IPC-CONTRACT.md",
