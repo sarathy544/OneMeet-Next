@@ -2,20 +2,23 @@
 
 ## Operating rule
 
-Proceed in small evidence-backed phases. Do not start product implementation until the architecture/toolchain ADR is accepted. Source repositories remain read-only.
+Proceed in small evidence-backed phases. Architecture and toolchain ADRs are accepted. The first executable foundation slice is committed. Source repositories remain read-only and private source code is not copied into this public repository.
 
 ## Phase 0 — Foundation documentation
 
-**Status: complete for initial bootstrap.**
+<badge color="success">Complete</badge>
+
 - repository-wide AI instructions;
 - constitution and logical architecture;
 - migration strategy;
 - AI workflow, quality gates and security baseline;
-- initial source baseline ADRs.
+- initial source baseline and architecture ADRs.
 
 ## Phase 1 — Source audit and inventory
 
-**Status: initial audit and key architecture evidence recorded; detailed feature tracing remains.**
+<badge color="warning">In progress</badge>
+
+Completed:
 - recursive trees and source baselines recorded;
 - V3 controls audit (about 200 findings) transferred as requirements;
 - Web Kit 3.1.1 manifest compared: all 677 files/hashes match current Kit;
@@ -24,10 +27,10 @@ Proceed in small evidence-backed phases. Do not start product implementation unt
 - latest print workflow conflicts resolved in favour of the newer owner instruction;
 - initial capability inventory, domain lifecycle and reuse candidates recorded.
 
-Remaining work:
+Remaining:
 - map every IPC handler and exposed preload method;
 - map persisted entities, file formats and migration paths;
-- trace job/run/approval/print lifecycle through implementation and tests;
+- trace job/run/frozen-output/print lifecycle through implementation and tests;
 - trace label geometry/rendering and code generation;
 - map all third-party dependencies and licences;
 - identify source tests by feature and known blocked/failing baselines;
@@ -35,28 +38,58 @@ Remaining work:
 
 ## Phase 2 — Architecture validation
 
-**Direction accepted:** Electron + browser-native HTML/CSS/ES modules using OneMeet Kit 3.1.1; no React in the initial foundation; strict TypeScript for new domain/application code; IndexedDB behind repository ports; Node built-in tests and Playwright for browser/E2E. See ADR-0005 through ADR-0007.
+<badge color="warning">Partially complete</badge>
 
-Remaining validation: secure Electron shell and preload contract; Kit Desktop 0.14 → 0.19 compatibility; synthetic persistence/import prototype; label geometry and print rendering; Windows packaging. Record exact evidence before calling the foundation validated.
+Accepted:
+- Electron + browser-native HTML/CSS/ES modules;
+- no React in the initial foundation;
+- strict TypeScript checking, with a temporary JSDoc-typed JavaScript bootstrap;
+- IndexedDB behind repository ports;
+- Node built-in tests and Playwright for browser/E2E;
+- pinned Electron 44.7.0 and TypeScript 7.1.2.
+
+Implemented in the first slice:
+- secure custom app protocol and renderer root checks;
+- strict CSP and deny-by-default permissions;
+- narrow preload bridge and sender/frame/origin validation;
+- measurement parsing, label-design validation and mm-to-dot conversion;
+- application use case behind a repository port.
+
+Remaining:
+- completed CI typecheck/test evidence;
+- Electron runtime launch and IPC integration tests;
+- Windows packaged smoke test;
+- Kit Desktop 0.14 → 0.19 compatibility;
+- persistence/import prototype;
+- editor geometry and print-rendering prototype.
 
 ## Phase 3 — Foundation implementation
 
-Proceed with original, non-confidential OneMeet Next code. Do not copy private source code or Kit files while this repository is public. Keep the first implementation small and testable:
-- repository toolchain and lockfile;
-- CI with least privilege;
-- secure Electron shell and narrow preload;
-- runtime-validated contracts;
-- domain/application skeleton;
-- architecture boundary tests;
-- logging and error model;
-- persistence migration framework.
+<badge color="warning">In progress</badge>
+
+Committed:
+- npm manifest and package lock;
+- least-privilege CI workflow;
+- secure Electron main/preload shell;
+- browser-native starter renderer;
+- domain/application primitives;
+- focused domain, application, path-security and Electron static security tests.
+
+Next:
+1. complete and correct CI results;
+2. validate Electron shell on Windows;
+3. add runtime-validated IPC contracts for future capabilities;
+4. implement persistence repository adapter and versioned migrations;
+5. implement import staging and backup/restore;
+6. add structured error and redacted diagnostics model;
+7. evaluate OneMeet Kit Web 3.1.1 integration and Desktop Kit compatibility.
 
 ## Phase 4 — Core product migration
 
 Recommended order:
-1. label document model and geometry;
+1. label document model and canonical geometry;
 2. data tables and mapping/import;
-3. QR/barcode generation and verification;
+3. QR/barcode generation and independent verification;
 4. job/run/frozen print set;
 5. PDF/native printing adapter;
 6. save/open/backup/restore;
@@ -68,7 +101,7 @@ Reorder only when dependency analysis justifies it.
 ## Phase 5 — Verification and release
 
 - focused tests at each implementation step;
-- full suite only at an agreed promotion/release gate or explicit owner instruction;
+- full suite at an agreed promotion/release gate;
 - independent review for security-sensitive changes;
 - Windows installer and runtime smoke tests;
 - physical printer and independent QR/barcode scan acceptance;
