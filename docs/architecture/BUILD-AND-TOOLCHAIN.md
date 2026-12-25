@@ -1,79 +1,71 @@
 # Build and Toolchain Baseline
 
-- Status: accepted baseline; exact dependencies and lockfile are committed. Windows runtime validation remains required.
-- Evidence: V3 root package metadata and OneMeet Kit Web 3.1.1 package metadata inspected on 2026-12-25.
+- **Status:** accepted initial baseline; Electron/TypeScript versions and lockfile are committed.
+- **Validation:** GitHub Actions is the execution environment for dependency installation and typecheck; Windows runtime validation remains pending.
 
 ## 1. Runtime and package management
 
-| Item | Baseline | Evidence / reason |
+| Item | Baseline | Reason |
 |---|---|---|
 | Package manager | npm | Existing OneMeet repositories use npm and package-lock |
-| Node.js | Node 22 LTS line; minimum must be set after Electron/build compatibility check | V3 declares Node >=20; current environment used for this inspection is Node 22.16.0 |
-| Desktop runtime | Electron 44.7.0 baseline candidate | V3 root package pins 44.7.0 |
-| Renderer | browser-native HTML/CSS + ES modules + Vite | aligns with Kit 3.1.1 and avoids a React rewrite |
-| Domain/application | strict TypeScript | strong contracts and framework independence |
-| Legacy JS integration | JSDoc and `// @ts-check`, migrate incrementally | matches the Kit's current migration method |
+| Node.js | 22.12+ | Electron 44.7.0 and TypeScript 7.1.2 support this baseline |
+| Desktop runtime | Electron 44.7.0 | pinned exact version |
+| Renderer | browser-native HTML/CSS + ES modules | aligns with OneMeet Kit Web 3.1.1; no React rewrite |
+| Domain/application | strict TypeScript checking | strict compiler options; JSDoc bootstrap modules initially |
+| Test runner | Node built-in test | no test framework dependency for pure logic |
+| UI E2E | Playwright | add when editor renderer interactions exist |
 
-## 2. Existing OneMeet dependency versions
+## 2. Pinned dependencies
 
-Current Kit Web 3.1.1 declares:
-- TypeScript 7.1.2;
-- Vite 8.4.4;
-- Rollup 5.0.2;
-- Playwright 1.66.1;
-- `@axe-core/playwright` 4.14.1.
-
-V3 root declares:
+The current package manifest pins:
 - Electron 44.7.0;
-- ESLint 10.17.0;
-- `@electron/asar` 4.3.4;
-- `@electron/fuses` 2.1.3;
-- `xlsx ^0.18.5` (must undergo dependency/security review before reuse).
+- TypeScript 7.1.2.
 
-These are source-observed versions, not permission to add every dependency. Only add a dependency when a concrete capability requires it.
+The committed npm lockfile contains Electron's transitive dependencies and all TypeScript 7.1.2 platform-specific optional packages. CI uses `npm ci`; it does not resolve floating dependency ranges.
 
-## 3. Proposed build layout
+Other versions observed in OneMeet Kit Web 3.1.1 (Vite 8.4.4, Rollup 5.0.2, Playwright 1.66.1 and axe-core Playwright 4.14.1) are not yet dependencies of OneMeet Next. Add them only when the build/editor spike requires them.
 
-- npm workspaces for `apps/desktop` and cohesive `packages/*`;
-- Vite builds the renderer and consumes the Kit's ESM entry point;
-- TypeScript checks domain/application/contracts with strict options;
-- Node's built-in test runner covers pure logic and contracts;
-- Playwright covers real browser interaction and visual regression;
-- Electron main/preload are built and packaged through a separately tested desktop pipeline;
-- package-lock is committed and CI uses `npm ci`.
+V3 root also declares `xlsx ^0.18.5`; it is not included in OneMeet Next and requires a separate security/licence review before any future adoption.
 
-The exact Electron main/preload bundling method is not selected until the secure shell spike proves the output format and preload path work in packaged Windows builds.
+## 3. Current scripts
 
-## 4. Strict TypeScript settings for new code
+- `npm start` — launch Electron desktop shell.
+- `npm test` — discover and run all Node test files under `tests/`.
+- `npm run test:domain` — focused domain tests.
+- `npm run test:security` — focused asset-path and Electron shell security tests.
+- `npm run test:docs` — required-file and local Markdown-link checks.
+- `npm run typecheck` — strict TypeScript checking of JSDoc-typed domain/application and renderer modules.
 
-Recommended compiler settings:
+## 4. TypeScript configuration
+
+`tsconfig.json` enables:
 - `strict: true`;
+- `allowJs: true` and `checkJs: true` for the bootstrap slice;
 - `noUncheckedIndexedAccess: true`;
 - `exactOptionalPropertyTypes: true`;
 - `noImplicitOverride: true`;
 - `noFallthroughCasesInSwitch: true`;
 - `forceConsistentCasingInFileNames: true`;
-- `verbatimModuleSyntax: true`;
-- `skipLibCheck: true` only where dependency declaration noise requires it.
+- `noEmit: true`.
 
-Do not apply strict settings to the entire existing Kit in one change. Its current migration tsconfig is intentionally more permissive while JavaScript moves to TypeScript.
+The first modules are directly executable `.mjs` files with JSDoc contracts. New substantial domain/application modules should use `.ts`; do not expand the temporary JavaScript bootstrap into a permanent untyped layer.
 
-## 5. Remaining validation
+## 5. CI behaviour
 
-1. Verify Electron 44.7.0 with the chosen Node development version and supported Windows target.
-2. Build a minimal secure main/preload/renderer shell.
-3. Import a small Kit ESM component through Vite and verify tree-shaking/build output.
-4. Type-check a pure domain package under the strict settings above.
-5. Run Node unit tests and one Playwright smoke test.
-6. Build a Windows package and verify preload/CSP/custom app origin.
-7. Confirm `npm ci` and strict typecheck in GitHub Actions.
-8. Run dependency vulnerability and licence review before adopting SheetJS or any other third-party package.
+GitHub Actions:
+1. checks out the repository;
+2. sets Node 22.16.0;
+3. runs `npm ci --ignore-scripts --no-audit --no-fund`;
+4. runs `npm run typecheck`;
+5. runs `npm test`.
 
-## 6. Current implementation and validation status
+Electron's install script is intentionally skipped in this first CI job because the job does not launch the Electron GUI. This keeps the domain/security checks independent from the large runtime binary download. A later Windows runtime job must install Electron normally and exercise the real shell.
 
-- `package.json` pins Electron 44.7.0 and TypeScript 7.1.2.
-- `package-lock.json` is committed and contains the resolved transitive dependency metadata for both tools.
-- `tsconfig.json` enables `strict`, `checkJs`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` for domain/application and renderer modules.
-- CI runs `npm ci --ignore-scripts`, strict typecheck and Node tests. Electron's install script is skipped because the current CI job does not launch Electron.
-- The latest CI run must complete before npm install, typecheck and test status can be called PASS.
-- Electron runtime launch and Windows packaging remain NOT RUN.
+## 6. Remaining validation
+
+- Confirm a completed CI run passes dependency installation, typecheck and tests.
+- Launch the Electron app on Windows and verify custom app protocol, CSP, preload and IPC.
+- Test packaging and ASAR path behaviour on Windows.
+- Add Vite only when the Kit ESM integration/build spike requires it.
+- Add Playwright and axe-core when real editor UI components are introduced.
+- Run dependency vulnerability and licence review before adding any product dependency.
