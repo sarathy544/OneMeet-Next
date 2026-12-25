@@ -47,7 +47,7 @@ Electron is the desktop runtime. The target renderer strategy is browser-native 
 
 ## Run the foundation locally
 
-1. Install Node.js 22.12 or newer (Electron 44.7.0 requirement).
+1. Install Node.js 22.12 or newer (Electron 44.13.3 baseline).
 2. Run `npm ci`.
 3. Run `npm test` and `npm run typecheck`.
 4. Run `npm start` to launch the Electron shell.
