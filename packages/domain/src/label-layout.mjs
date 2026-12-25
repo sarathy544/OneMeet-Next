@@ -52,6 +52,10 @@ export function findOutOfBoundsItems(design) {
 
   const findings = [];
   for (const item of design.items) {
+    if (!item || typeof item !== 'object') {
+      findings.push({ code: 'geometry.invalid', itemId: 'unknown', message: 'This item has invalid geometry.' });
+      continue;
+    }
     const values = [item.xMm, item.yMm, item.widthMm, item.heightMm];
     if (!item.id || values.some((value) => !Number.isFinite(value)) || item.widthMm <= 0 || item.heightMm <= 0) {
       findings.push({
