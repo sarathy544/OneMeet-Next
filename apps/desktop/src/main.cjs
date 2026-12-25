@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { app, BrowserWindow, ipcMain, protocol, session } = require('electron');
+const { resolveAssetPath } = require('./security/asset-path.cjs');
 
 const APP_SCHEME = 'app';
 const APP_HOST = 'bundle';
@@ -43,14 +44,6 @@ function isTrustedAppUrl(rawUrl) {
   } catch {
     return false;
   }
-}
-
-function isInsideRoot(root, candidate) {
-  const relative = path.relative(root, candidate);
-  return relative !== ''
-    && relative !== '..'
-    && !relative.startsWith(`..${path.sep}`)
-    && !path.isAbsolute(relative);
 }
 
 function contentTypeFor(filePath) {
@@ -111,27 +104,16 @@ async function serveRendererAsset(request) {
     return new Response('Forbidden', { status: 403 });
   }
 
-  let decodedPath;
-  try {
-    decodedPath = decodeURIComponent(url.pathname);
-  } catch {
-    return new Response('Bad request', { status: 400 });
-  }
-
-  if (decodedPath.includes('\0') || decodedPath.includes('\\')) {
-    return new Response('Bad request', { status: 400 });
-  }
-
   const rendererRoot = path.resolve(app.getAppPath(), 'apps', 'desktop', 'src', 'renderer');
-  const candidate = path.resolve(rendererRoot, `.${decodedPath}`);
-
-  if (!isInsideRoot(rendererRoot, candidate)) {
-    return new Response('Forbidden', { status: 403 });
+  const resolved = resolveAssetPath(rendererRoot, url.pathname);
+  if (!resolved.ok) {
+    const status = resolved.code === 'path-outside-root' ? 403 : 400;
+    return new Response(status === 403 ? 'Forbidden' : 'Bad request', { status });
   }
 
   try {
-    const file = await fs.readFile(candidate);
-    const headers = securityHeaders(contentTypeFor(candidate));
+    const file = await fs.readFile(resolved.filePath);
+    const headers = securityHeaders(contentTypeFor(resolved.filePath));
     return new Response(request.method === 'HEAD' ? null : file, {
       status: 200,
       headers
