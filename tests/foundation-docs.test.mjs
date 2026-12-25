@@ -19,6 +19,8 @@ const REQUIRED = [
   "apps/desktop/src/preload.cjs",
   "apps/desktop/src/renderer/index.html",
   "apps/desktop/src/security/asset-path.cjs",
+  "apps/desktop/src/security/ipc-guard.cjs",
+  "tests/security/ipc-guard.test.mjs",
   "packages/domain/src/measurements.mjs",
   "packages/domain/src/label-design.mjs",
   "packages/domain/src/label-layout.mjs",
