@@ -14,18 +14,18 @@ Roles may be performed by one agent or several:
 - **Test engineer:** selects and runs relevant tests and reports evidence.
 - **Security reviewer:** examines trust boundaries, input handling, dependencies, and data exposure.
 
-Role labels do not grant extra permissions. The project owner retains approval authority.
+Role labels do not grant extra permissions. The project owner retains final authority. The owner has authorised autonomous, phased progress in OneMeet Next; routine phase-by-phase approval is not required when a safe, reversible next step is available.
 
 ## 3. Standard workflow
 
 1. **Understand:** read instructions, inspect branch/status, relevant code and history.
 2. **Classify risk:** identify whether work affects architecture, security, data, printing, licensing, or multiple modules.
 3. **Plan:** state scope, assumptions, file list, design, risks, tests, and acceptance criteria.
-4. **Approve:** obtain owner approval for non-trivial/high-impact work.
+4. **Decide:** record material but reversible decisions in ADRs; use evidence and prefer the smallest reversible path. Do not ask for routine approval.
 5. **Implement:** make small, reviewable changes; do not expand scope silently.
 6. **Review:** inspect the diff for correctness, boundary violations, secrets, and unrelated edits.
-7. **Verify:** run focused tests first, then agreed broader gates.
-8. **Report:** provide exact changes, commands, results, limitations, and follow-ups.
+7. **Verify:** run focused tests first; do not run full suites unless the owner has explicitly authorised that gate.
+8. **Commit and report:** normal verified changes may be committed to OneMeet Next. Provide exact changes, commands, results, limitations, and follow-ups.
 
 ## 4. Multi-agent coordination
 
@@ -53,13 +53,15 @@ Do not rely on conversational memory as the only handoff record.
 
 ## 6. Autonomy limits
 
-Without explicit owner approval, agents must not:
+The owner's standing authorisation covers routine, reversible work and normal commits in OneMeet Next. Agents must still not:
 - delete or overwrite user data or source assets;
 - run destructive migrations or cleanup;
-- change authentication, licensing, signing, or update trust;
+- change customer-impacting authentication, licensing, signing, payment, or update trust;
 - publish releases or installers;
-- force-push, merge, or change branch protections;
+- force-push or rewrite history;
+- change repository visibility/settings or branch protections;
 - modify source repositories;
+- copy private source code/confidential assets/signing material into this public repository;
 - expose secrets or transmit private data to external services;
 - introduce paid services or recurring costs.
 
