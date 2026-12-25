@@ -37,7 +37,7 @@ V3 also has versioned JSON envelopes for label designs, lists and jobs, plus a c
 - unsupported schema/item data is rejected instead of silently discarded;
 - storage failures are mapped to stable, non-sensitive error codes.
 
-The current adapter intentionally supports the initial empty design skeleton only. It does not yet persist label items, tables, projects, print jobs or backup data. Those require later schema versions and migrations.
+The first renderer workflow now creates and lists this empty design skeleton, and the Windows smoke test confirms it remains available after a renderer reload. The adapter does not yet persist label items, tables, projects, print jobs or backup data. Those require later schema versions and migration tests.
 
 ## 4. Import/export contracts
 
