@@ -109,7 +109,7 @@ The application submits a domain-level print job to a port. The adapter maps it 
 
 ## 10. Import pipeline
 
-Use staged steps: detect type → enforce size/limits → parse in an isolated/worker context where appropriate → validate schema and references → preview mapping → approve → commit atomically. Protect against path traversal, archive bombs, malformed files, malicious SVG/HTML, formulas, macros, and external references.
+Use staged steps: detect type → enforce size/limits → parse in an isolated/worker context where appropriate → validate schema and references → preview mapping → user confirms → commit atomically. Protect against path traversal, archive bombs, malformed files, malicious SVG/HTML, formulas, macros, and external references.
 
 ## 11. Observability
 
@@ -126,4 +126,4 @@ Use structured, privacy-conscious logs with correlation IDs for imports and prin
 
 ## 13. Decisions still required
 
-See ADR-0002. Package manager, workspace, bundler, state library, database, runtime validation library, UI kit, test runner, logging, packaging, and auto-update mechanism are not selected by this document.
+Accepted initial decisions are recorded in ADR-0005 through ADR-0008: Electron 44.7.0, browser-native renderer, OneMeet Kit 3.1.1 direction, npm with a committed lockfile, strict TypeScript checking, IndexedDB as the first persistence adapter, and Node's built-in test runner. Still to validate/select: Vite integration, workspace layout, renderer state library, runtime schema-validation library, Playwright timing, logging implementation, Windows packaging, and update mechanism. Do not implement licensing or auto-update trust changes without a separate threat model and owner decision.
