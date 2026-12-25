@@ -30,7 +30,10 @@ export function parseLengthMm(input, options = {}) {
     return { ok: false, code: 'invalid-default-unit', message: 'The default unit is not supported.' };
   }
 
-  /** @type {string} */\n  let numericText;\n  /** @type {keyof typeof UNIT_TO_MM} */\n  let unit = defaultUnit;
+  /** @type {string} */
+  let numericText;
+  /** @type {keyof typeof UNIT_TO_MM} */
+  let unit = defaultUnit;
 
   if (typeof input === 'number') {
     if (!Number.isFinite(input)) {
@@ -46,7 +49,8 @@ export function parseLengthMm(input, options = {}) {
     if (!match) {
       return { ok: false, code: 'invalid-format', message: 'Use a number with mm, cm, in or pt.' };
     }
-    numericText = match[1] ?? '';\n    unit = /** @type {keyof typeof UNIT_TO_MM} */ ((match[2] || defaultUnit).toLowerCase());
+    numericText = match[1] ?? '';
+    unit = /** @type {keyof typeof UNIT_TO_MM} */ ((match[2] || defaultUnit).toLowerCase());
   } else {
     return { ok: false, code: 'invalid-type', message: 'Measurement must be text or a number.' };
   }
