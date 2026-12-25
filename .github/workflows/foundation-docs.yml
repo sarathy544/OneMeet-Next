@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  node-tests:
-    name: Domain, application, security and documentation tests
+  foundation:
+    name: Typecheck and test foundation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,10 +26,11 @@ jobs:
         with:
           node-version: 22.16.0
 
-      - name: Run tests
-        run: |
-          node --test \
-            tests/foundation-docs.test.mjs \
-            tests/domain/*.test.mjs \
-            tests/application/*.test.mjs \
-            tests/security/*.test.mjs
+      - name: Install locked dependencies without running Electron download scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Strict JSDoc typecheck
+        run: npm run typecheck
+
+      - name: Run automated tests
+        run: npm test
