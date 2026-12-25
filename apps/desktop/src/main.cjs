@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { app, BrowserWindow, ipcMain, protocol, session } = require('electron');
 const { resolveAssetPath, isPathInsideRoot } = require('./security/asset-path.cjs');
+const { isTrustedAppUrl, isAuthorizedMainFrameSender } = require('./security/ipc-guard.cjs');
 
 const APP_SCHEME = 'app';
 const APP_HOST = 'bundle';
@@ -32,19 +33,6 @@ if (!hasSingleInstanceLock) {
 }
 
 let mainWindow = null;
-
-function isTrustedAppUrl(rawUrl) {
-  try {
-    const url = new URL(rawUrl);
-    return url.protocol === `${APP_SCHEME}:`
-      && url.hostname === APP_HOST
-      && url.username === ''
-      && url.password === ''
-      && url.port === '';
-  } catch {
-    return false;
-  }
-}
 
 function contentTypeFor(filePath) {
   const extension = path.extname(filePath).toLowerCase();
@@ -142,13 +130,7 @@ function installPermissionPolicy() {
 function installIpcHandlers(window) {
   ipcMain.removeHandler(IPC_CHANNELS.getVersion);
   ipcMain.handle(IPC_CHANNELS.getVersion, (event) => {
-    const frame = event.senderFrame;
-    if (
-      event.sender !== window.webContents
-      || !frame
-      || frame !== window.webContents.mainFrame
-      || !isTrustedAppUrl(frame.url)
-    ) {
+    if (!isAuthorizedMainFrameSender(event, window)) {
       throw new Error('Unauthorized IPC sender');
     }
 
