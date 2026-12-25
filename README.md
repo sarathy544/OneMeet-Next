@@ -2,7 +2,7 @@
 
 OneMeet Next is the new foundation for the OneMeet product family. Work proceeds in evidence-backed phases: governance, source audit, architecture validation, secure foundation, then product migration.
 
-**Status:** Initial executable foundation is committed. It includes a secure Electron shell, narrow preload bridge, domain/application primitives, an IndexedDB design repository adapter, strict typechecking and automated tests. Product feature parity is not claimed.
+**Status:** The first working product slice is committed: create and list label designs with local IndexedDB persistence. It includes a secure Electron shell, narrow preload bridge, domain/application primitives, strict typechecking and automated tests. Product feature parity is not claimed.
 
 ## Source baselines
 
@@ -59,10 +59,11 @@ This repository is public. Assume every committed byte is public and may remain 
 
 ## Verification status
 
-GitHub Actions run `51767421638` completed successfully on commit `e21752769a2bf02c72da2e3f5a0420fc03d115f8`:
+GitHub Actions run `51768449905` completed successfully on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f`:
 - locked dependency installation — PASS;
 - strict TypeScript/JSDoc typecheck — PASS;
-- automated tests — **33/33 PASS**;
-- Windows Electron headless runtime smoke — PASS (renderer loaded, preload bridge responded, app-version IPC returned).
+- automated tests — **44/44 PASS**;
+- Windows Electron runtime smoke — PASS;
+- UI creates a design, lists it from IndexedDB, reloads the renderer and confirms the design persists — PASS.
 
 Production installer/ASAR validation, manual interactive GUI review, physical printer testing and QR/barcode scan acceptance remain NOT RUN.
