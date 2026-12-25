@@ -54,7 +54,7 @@ For these hard-stop cases, prepare the safe analysis and report exactly what own
 ## 4. Engineering rules
 
 - New application code should use strict TypeScript unless an approved ADR says otherwise.
-- Keep domain and application logic independent of React, Electron, the database, filesystem, and printer SDKs.
+- Keep domain and application logic independent of the renderer/UI framework, Electron, the database, filesystem, and printer SDKs.
 - Enforce dependency inversion through explicit ports and adapters.
 - UI components must not directly access persistence, filesystem, or privileged operating-system APIs.
 - Validate all external input at runtime; TypeScript types alone do not validate untrusted data.
