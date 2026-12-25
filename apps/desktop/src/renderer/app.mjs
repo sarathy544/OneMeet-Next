@@ -12,6 +12,7 @@ const designListNode = document.getElementById('design-list');
 
 const designRepository = new IndexedDbDesignRepository();
 
+/** @param {string} message */
 function setDesignStatus(message) {
   if (designStatusNode) designStatusNode.textContent = message;
 }
@@ -67,7 +68,7 @@ designForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!designForm || !nameInput || !widthInput || !heightInput) return;
 
-  const submitButton = designForm.querySelector('button[type="submit"]');
+  const submitButton = /** @type {HTMLButtonElement | null} */ (designForm.querySelector('button[type="submit"]'));
   if (submitButton) submitButton.disabled = true;
 
   const result = await createDesign({
