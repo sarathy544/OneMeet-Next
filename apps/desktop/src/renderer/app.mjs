@@ -1,5 +1,5 @@
-import { IndexedDbDesignRepository } from '/adapters/persistence/indexeddb/design-repository.mjs';
-import { createDesign } from '/packages/application/src/create-label-design.mjs';
+import { IndexedDbDesignRepository } from '../../../../adapters/persistence/indexeddb/design-repository.mjs';
+import { createDesign } from '../../../../packages/application/src/create-label-design.mjs';
 
 const versionNode = document.getElementById('app-version');
 const statusNode = document.getElementById('runtime-status');
