@@ -25,11 +25,19 @@ V3 also has versioned JSON envelopes for label designs, lists and jobs, plus a c
 - Licence/device-bound secrets are not included in portable backups.
 - Project file formats carry product, format version, schema version and creation metadata.
 
-## 3. Initial storage direction
+## 3. Implemented first persistence adapter
 
-Use browser-native IndexedDB as the first persistence adapter for the desktop renderer, behind application repository ports. This aligns with the current V3 local-first deployment and avoids moving all data operations through privileged Electron IPC. Keep the adapter replaceable; do not let IndexedDB types leak into domain/application packages.
+`adapters/persistence/indexeddb/design-repository.mjs` implements the initial design repository:
+- database: `onemeet-next`;
+- database version: 1;
+- object store: `designs`, keyed by stable design ID;
+- repository port methods: `findById` and `save`;
+- design records are validated on both save and read;
+- add-only writes prevent stale application lookups from overwriting an existing ID;
+- unsupported schema/item data is rejected instead of silently discarded;
+- storage failures are mapped to stable, non-sensitive error codes.
 
-The initial schema may use typed object stores rather than a single unstructured key/value store, but that choice must be driven by the completed data inventory and migration prototype. Do not migrate or delete the V3 database in place.
+The current adapter intentionally supports the initial empty design skeleton only. It does not yet persist label items, tables, projects, print jobs or backup data. Those require later schema versions and migrations.
 
 ## 4. Import/export contracts
 
