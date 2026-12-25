@@ -8,8 +8,8 @@
     "start": "electron apps/desktop/src/main.cjs",
     "test": "node tests/run-tests.mjs",
     "test:docs": "node --test tests/foundation-docs.test.mjs",
-    "test:domain": "node --test tests/domain",
-    "test:security": "node --test tests/security",
+    "test:domain": "node --test tests/domain/measurements.test.mjs tests/domain/label-design.test.mjs tests/domain/label-layout.test.mjs",
+    "test:security": "node --test tests/security/asset-path.test.mjs tests/security/electron-shell.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
