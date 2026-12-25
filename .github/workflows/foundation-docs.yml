@@ -34,3 +34,22 @@ jobs:
 
       - name: Run automated tests
         run: npm test
+
+  windows-electron-smoke:
+    name: Windows Electron runtime smoke
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.16.0
+
+      - name: Install locked dependencies and Electron runtime
+        run: npm ci --no-audit --no-fund
+
+      - name: Launch Electron and verify renderer/preload IPC
+        run: npm run smoke:electron
