@@ -36,7 +36,7 @@ These are discovery candidates, not a mandate to create a separate package for e
 - **Domain:** business concepts, invariants, policies, and domain services. No framework or I/O dependencies.
 - **Application:** use cases, orchestration, transaction boundaries, and ports.
 - **Infrastructure:** implementations of persistence, filesystem, printer, import/export, and platform ports.
-- **Presentation:** React UI and view state. It calls application-facing interfaces; it does not own business rules.
+- **Presentation:** Renderer UI and view state. It calls application-facing interfaces; it does not own business rules.
 - **Electron shell:** main process owns privileged capabilities; preload exposes a narrow API; renderer is untrusted.
 
 Dependencies point inward. Cross-context communication uses explicit application interfaces or contracts, not hidden imports into another context's internals.
