@@ -39,10 +39,11 @@ The first vertical slice supports creating and listing an empty label design:
 
 ## Verification
 
-GitHub Actions run `51768449905` on commit `90ad9fef11d11e801de71fd1d34a6816aaa7328f` passed:
+GitHub Actions run `51769579199` on commit `8d537428b6c4a1eb52fa87fb3556c7648f51fc75` passed:
+- `npm audit --audit-level=high` (0 vulnerabilities);
 - strict TypeScript/JSDoc typecheck;
 - 44 Node tests;
-- Windows Electron runtime smoke;
+- Windows Electron 44.13.3 runtime smoke;
 - create a design through the UI, list it from IndexedDB, reload the renderer and confirm the design persists.
 
 ## Consequences
