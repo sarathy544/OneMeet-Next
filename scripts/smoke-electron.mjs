@@ -146,7 +146,7 @@ try {
         status: document.getElementById('design-status')?.textContent,
         items: [...document.querySelectorAll('#design-list li')].map((item) => item.textContent)
       }))()`);
-      if (savedState?.items?.some((item) => item.includes(${JSON.stringify(smokeName)}))) break;
+      if (savedState?.items?.some((item) => item.includes(smokeName))) break;
     } catch {
       // Wait for the IndexedDB write and list refresh.
     }
@@ -162,7 +162,7 @@ try {
         status: document.getElementById('design-status')?.textContent,
         items: [...document.querySelectorAll('#design-list li')].map((item) => item.textContent)
       }))()`);
-      if (persistedState?.items?.some((item) => item.includes(${JSON.stringify(smokeName)}))) break;
+      if (persistedState?.items?.some((item) => item.includes(smokeName))) break;
     } catch {
       // The new document may still be loading.
     }
