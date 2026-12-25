@@ -3,7 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { app, BrowserWindow, ipcMain, protocol, session } = require('electron');
-const { resolveAssetPath } = require('./security/asset-path.cjs');
+const { resolveAssetPath, isPathInsideRoot } = require('./security/asset-path.cjs');
 
 const APP_SCHEME = 'app';
 const APP_HOST = 'bundle';
@@ -112,8 +112,13 @@ async function serveRendererAsset(request) {
   }
 
   try {
-    const file = await fs.readFile(resolved.filePath);
-    const headers = securityHeaders(contentTypeFor(resolved.filePath));
+    const realRoot = await fs.realpath(rendererRoot);
+    const realFile = await fs.realpath(resolved.filePath);
+    if (!isPathInsideRoot(realRoot, realFile)) {
+      return new Response('Forbidden', { status: 403 });
+    }
+    const file = await fs.readFile(realFile);
+    const headers = securityHeaders(contentTypeFor(realFile));
     return new Response(request.method === 'HEAD' ? null : file, {
       status: 200,
       headers
@@ -175,6 +180,9 @@ function createMainWindow() {
   window.webContents.on('will-navigate', (event, targetUrl) => {
     if (!isTrustedAppUrl(targetUrl)) event.preventDefault();
   });
+  window.webContents.on('will-redirect', (event, targetUrl) => {
+    if (!isTrustedAppUrl(targetUrl)) event.preventDefault();
+  });
   window.webContents.on('will-attach-webview', (event) => {
     event.preventDefault();
   });
@@ -185,7 +193,10 @@ function createMainWindow() {
     if (mainWindow === window) mainWindow = null;
   });
 
-  window.loadURL(APP_ENTRY);
+  window.loadURL(APP_ENTRY).catch(() => {
+    if (!window.isDestroyed()) window.destroy();
+    app.quit();
+  });
   return window;
 }
 
